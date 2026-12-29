@@ -1,38 +1,27 @@
-# sv
+# perez-studio
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The portfolio site of Kevin Perez. Start with `CLAUDE.md` and `docs/PLAN.md`.
 
-## Creating a project
+## Setup
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```bash
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Requires [Bun](https://bun.com) 1.4.2 or later.
 
 ```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+cp .env.example .env
+bun run dev
 ```
 
-## Building
-
-To create a production version of your app:
+## Commands
 
 ```bash
-npm run build
+bun run dev        # development server
+bun run build      # production build into build/
+bun run start      # serve the build with server.ts; SITE_URL must use https
+bun run typecheck  # route types, then TypeScript
+bun run lint       # Biome
+bun run format     # Biome, fixing what it can
+bun run test       # build, then bun test
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Use `bun run test` rather than `bun test` alone, because the tests run against the production build.

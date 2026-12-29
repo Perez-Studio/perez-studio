@@ -1,0 +1,5 @@
+/* Tailwind entry. Classes are only generated from files under app/. */
+@import "tailwindcss" source("..");
+
+@source not "../**/*.test.ts";
+@source not "../**/*.test.tsx";

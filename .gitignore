@@ -1,23 +1,23 @@
+# dependencies (bun install)
 node_modules
 
-# Output
-.output
-.vercel
-.netlify
-.wrangler
-/.svelte-kit
-/build
+# React Router
+/.react-router/
+/build/
 
-# OS
-.DS_Store
-Thumbs.db
+# working mockup and its images
+/design/
 
-# Env
+# logs and coverage
+*.log
+coverage
+
+# environment files
 .env
 .env.*
 !.env.example
-!.env.test
 
-# Vite
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
+# caches, editors and OS
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

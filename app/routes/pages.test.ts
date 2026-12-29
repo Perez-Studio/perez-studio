@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { get, html } from "../../test/site";
+import { get, html, http, SITE } from "../../test/site";
 import { about } from "../content/about";
 import { contact } from "../content/contact";
 import { ideaBox } from "../content/home";
@@ -67,4 +67,25 @@ it("only uses images that exist", async () => {
     expect(sources.length).toBeGreaterThan(3);
     for (const [, src] of sources) expect((await get(src ?? "")).status).toBe(200);
   }
+});
+
+// The proxy in front of the server handles HTTPS, so requests arrive as http://
+// while the browser names the https:// address it is on.
+describe("the idea box behind an HTTPS proxy", () => {
+  const post = (origin: string) =>
+    http("/contact", {
+      method: "POST",
+      headers: { Origin: origin },
+      body: new URLSearchParams({ idea: "a test" }),
+    });
+
+  it("accepts the site's own form", async () => {
+    const response = await post(SITE);
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain(encodeURIComponent("a test"));
+  });
+
+  it("refuses forms on other sites", async () => {
+    expect((await post("https://elsewhere.test")).status).toBe(400);
+  });
 });

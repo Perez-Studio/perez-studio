@@ -5,6 +5,8 @@ export default [
     index("routes/home.tsx"),
     route("projects", "routes/projects.tsx"),
     route("projects/:slug", "routes/project.tsx"),
+    route("about", "routes/about.tsx"),
+    route("contact", "routes/contact.tsx"),
   ]),
 
   // No page of their own.

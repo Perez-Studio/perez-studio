@@ -12,6 +12,8 @@ const pages = [
   "/projects",
   "/projects?kind=apps",
   ...projects.map((project) => `/projects/${project.slug}`),
+  "/about",
+  "/contact",
   "/nope",
 ];
 

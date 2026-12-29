@@ -5,5 +5,7 @@ const button =
 
 export const buttonPrimary = `${button} bg-text text-page`;
 export const buttonQuiet = `${button} bg-surface text-text`;
+export const buttonRaised = `${button} bg-raised text-text`;
+export const buttonPanel = `${button} bg-panel-text text-panel-button`;
 
 export const lead = "max-w-[42ch] text-lead text-quiet";

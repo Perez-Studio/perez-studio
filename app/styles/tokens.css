@@ -42,3 +42,11 @@
 :root[data-mode="dark"] {
   color-scheme: dark;
 }
+
+/* The two halves of the design and code picture on Home */
+:root {
+  --art-paper: #fff;
+  --art-paper-text: #161618;
+  --art-editor: light-dark(#1c1c24, #2b2b36);
+  --art-editor-text: #fff;
+}

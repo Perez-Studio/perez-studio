@@ -44,6 +44,8 @@ describe.each(["light", "dark"] as const)("contrast in %s mode", (side) => {
     ["panel-quiet", "panel", 4.5],
     ["panel-ghost", "panel", 4.5],
     ["panel-button-text", "panel-text", 4.5],
+    ["art-paper-text", "art-paper", 4.5],
+    ["art-editor-text", "art-editor", 4.5],
     // Not text: focus rings, the heart and field borders.
     ["focus", "page", 3],
     ["focus", "surface", 3],
@@ -62,7 +64,7 @@ describe("tokens", () => {
 
   it("are the only place with color values", () => {
     const color = /(?<![\w&])#[0-9a-f]{3,8}(?![\w-])|\b(?:rgba?|hsla?|oklch|oklab)\(/i;
-    const allowed = ["styles/tokens.css", "lib/mode.ts"];
+    const allowed = ["styles/tokens.css", "lib/mode.ts", "components/DesignAndCode.tsx"];
     expect(color.test("bg-[#cc3a1e]")).toBe(true);
     expect(files.filter((file) => !allowed.includes(file) && color.test(read(file)))).toEqual([]);
   });

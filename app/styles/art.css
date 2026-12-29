@@ -15,7 +15,7 @@
     min-height: max(100%, clamp(250px, 34vw, 430px));
     overflow: hidden;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(10px, 1.5vw, 18px);
+    gap: clamp(6px, 2.4vw - 8px, 18px); /* keeps tiles at least 44px wide */
   }
   .tiles > div {
     display: grid;
@@ -122,6 +122,148 @@
     }
     .c6 {
       grid-column: 5;
+    }
+  }
+
+  /* Home: the K slides together after its stem blinks like a cursor */
+  .intro-stem {
+    animation:
+      intro-slide 0.5s 1.75s cubic-bezier(0.3, 1.2, 0.4, 1) backwards,
+      blink 0.8s 0.1s steps(1) 2;
+  }
+  .intro-chevron {
+    animation: intro-chevron 0.5s 1.75s cubic-bezier(0.3, 1.2, 0.4, 1) backwards;
+  }
+  @keyframes intro-slide {
+    from {
+      transform: translateX(26px);
+    }
+  }
+  @keyframes intro-chevron {
+    from {
+      opacity: 0;
+      transform: translateX(26px);
+    }
+  }
+
+  /* Home: two picture cards */
+  .half {
+    position: relative;
+    display: block;
+    height: clamp(270px, 58vw, 340px);
+    overflow: hidden;
+    border-radius: clamp(18px, 2.4vw, 30px);
+    text-decoration: none;
+    isolation: isolate;
+  }
+  .half:focus-visible {
+    border-radius: clamp(18px, 2.4vw, 30px);
+  }
+  .half-title {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    align-self: start;
+    height: fit-content;
+    gap: 8px;
+    padding: clamp(18px, 2.4vw, 28px) clamp(20px, 2.6vw, 32px) 40px;
+    font-size: clamp(20px, 2.1vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .half-title svg {
+    transition: transform 0.25s;
+  }
+  .half:hover .half-title svg {
+    transform: translateX(5px);
+  }
+
+  /* The design half and the code half, split down the middle */
+  .art-half {
+    position: absolute;
+    inset: 0;
+  }
+  .art-canvas,
+  .art-code {
+    position: absolute;
+    top: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+  .art-design,
+  .art-design-title {
+    clip-path: inset(0 50% 0 0);
+  }
+  .art-editor,
+  .art-editor-title {
+    clip-path: inset(0 0 0 50%);
+  }
+  .art-design {
+    background: var(--art-paper);
+  }
+  .art-design-title {
+    color: var(--art-paper-text);
+  }
+  .art-editor {
+    background: var(--art-editor);
+  }
+  .art-editor-title {
+    color: var(--art-editor-text);
+  }
+  .art-canvas {
+    left: 0;
+  }
+  .art-code {
+    left: 50%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    white-space: pre;
+  }
+
+  /* Two rows of icons that drift sideways on hover */
+  .tool-rows {
+    --size: clamp(80px, 19vw, 104px);
+    position: absolute;
+    bottom: clamp(20px, 2.8vw, 34px);
+    left: 0;
+    display: grid;
+    gap: clamp(10px, 1.2vw, 14px);
+  }
+  .tool-rows > span {
+    display: flex;
+    gap: inherit;
+    transform: translateX(calc(var(--size) * -0.3));
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tool-rows > span:last-child {
+    transform: translateX(calc(var(--size) * -0.8));
+  }
+  .half:hover .tool-rows > span {
+    transform: translateX(calc(var(--size) * -0.55));
+  }
+  .half:hover .tool-rows > span:last-child {
+    transform: translateX(calc(var(--size) * -0.5));
+  }
+  .tool-rows img {
+    flex: none;
+    width: var(--size);
+    max-width: none;
+    height: var(--size);
+    border-radius: 24%;
+    box-shadow:
+      0 0 0 1px var(--edge),
+      var(--lift-icon);
+  }
+
+  @media (min-width: 601px) {
+    .half {
+      height: clamp(270px, 31vw, 370px);
+    }
+    .tool-rows {
+      --size: clamp(80px, 8.6vw, 104px);
     }
   }
 }

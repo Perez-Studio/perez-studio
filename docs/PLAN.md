@@ -1,6 +1,6 @@
 # Build plan: kevinperezut.me on Bun + React Router
 
-Updated December 29, 2026. Phase 1 is in review.
+Updated December 29, 2026. Phases 1 and 2 are in review.
 
 **Goal:** rebuild the site to match the [mockup](https://claude.ai/artifact/CBQpXizdBG9PhrxA6JDicW) in `Perez-Studio/perez-studio`, replacing SvelteKit with Bun + React Router.
 
@@ -52,19 +52,19 @@ The mockup's `tokens.css` is the source. It moves over as `app/styles/tokens.css
 - Each color is named by its job (`--page`, `--surface`, `--text-quiet`) and written once as `light-dark(light, dark)`.
 - The mode only sets `color-scheme` on `<html>`. No component needs to know which mode is on, and there are no `dark:` classes.
 - Tailwind gets a short list of names that point at the tokens, so `bg-page` and `text-quiet` work in class names. It holds no color values of its own.
-- A test fails if a color value appears anywhere outside `tokens.css`, apart from the illustration on Home.
+- A test fails if a color value appears anywhere outside `tokens.css`, apart from the browser toolbar colors (kept equal by a test) and the illustration on Home.
 - The current `CLAUDE.md` asks for Tailwind's palette and discourages custom colors. Phase 1 updates that rule.
 
 **The switch**
 
-| Behavior              | How                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| Light, Dark, Auto     | Three radio buttons in the footer. Auto is the default and follows the device, live                |
-| Remembering           | A `mode` cookie holding only `light` or `dark`. Choosing Auto deletes it                           |
-| No flash on load      | The server reads the cookie and sends the right mode in the first HTML. No inline script is needed |
-| Without JavaScript    | The site follows the device, and the switch is hidden                                              |
-| Browser toolbar color | `theme-color` changes with the mode                                                                |
-| Caching               | Pages depend on the cookie, so Cloudflare must not cache the HTML                                  |
+| Behavior              | How                                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Light, Dark, Auto     | Three radio buttons in the footer. Auto is the default and follows the device, live                                                                |
+| Remembering           | A `mode` cookie holding only `light` or `dark`, set by the server because Safari forgets script-set cookies after a week. Choosing Auto deletes it |
+| No flash on load      | The server reads the cookie and sends the right mode in the first HTML. No inline script is needed                                                 |
+| Without JavaScript    | The site follows the device, and the switch is hidden                                                                                              |
+| Browser toolbar color | `theme-color` changes with the mode                                                                                                                |
+| Caching               | Pages depend on the cookie, so Cloudflare must not cache the HTML                                                                                  |
 
 ### Tests
 
@@ -119,6 +119,8 @@ docs/PLAN.md            this plan, kept up to date
 | `/`                                 | `/blog` and its four posts (to confirm before launch) |
 
 ## Phases
+
+Done so far: 1 and 2. Next: 3.
 
 The whole refactor is a stack of pull requests, one per phase, each built on the one before:
 

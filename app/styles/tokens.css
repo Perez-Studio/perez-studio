@@ -1,0 +1,44 @@
+/* Every color on the site, named by its job. light-dark(light, dark) picks a value from color-scheme:
+   Auto follows the device, and data-mode on <html> forces light or dark. No other rule needs to know the mode. */
+:root {
+  color-scheme: light dark;
+
+  /* Text and surfaces */
+  --page: light-dark(#fff, #0c0c0d);
+  --surface: light-dark(#f6f6f7, #18181a); /* gray sections, cards, fields */
+  --raised: light-dark(#fff, #2a2a2e); /* sits on top of surface */
+  --selected: light-dark(#fff, #3a3a3e); /* chosen option in a switch */
+  --well: light-dark(#e9e9ec, #262629); /* empty tiles, switch track, hover */
+  --text: light-dark(#161618, #f4f4f5);
+  --text-quiet: light-dark(#68686e, #a0a0a8);
+
+  /* Lines and focus */
+  --line: light-dark(#e4e4e7, #2c2c30);
+  --control-line: light-dark(#8a8a92, #6d6d76); /* field borders */
+  --focus: #7a7a82;
+  --edge: light-dark(#0000000f, #ffffff24); /* hairline around icons */
+
+  /* The one color of its own */
+  --heart: light-dark(#e0243a, #ff5a68);
+
+  /* "I'm building" panel: dark in both modes */
+  --panel: light-dark(#161618, #242428);
+  --panel-text: #f4f4f5;
+  --panel-quiet: #b4b4bb;
+  --panel-ghost: #96969e;
+  --panel-line: #77777f;
+  --panel-button-text: #161618;
+
+  /* Shadows */
+  --lift-switch: 0 1px 3px #0000002b;
+  --lift-logo: 0 2px 8px #00000014;
+  --lift-icon: 0 4px 14px #0000001a;
+  --lift-tile: 0 6px 18px #0000001f;
+  --lift-app: 0 14px 34px #00000038;
+}
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}

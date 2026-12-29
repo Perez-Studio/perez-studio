@@ -1,6 +1,6 @@
 # Build plan: kevinperezut.me on Bun + React Router
 
-Updated December 29, 2026. Phases 1 to 4 are in review.
+Updated December 29, 2026. Phases 1 to 4 are in review. The launch setup is ready.
 
 **Goal:** rebuild the site to match the [mockup](https://claude.ai/artifact/CBQpXizdBG9PhrxA6JDicW) in `Perez-Studio/perez-studio`, replacing SvelteKit with Bun + React Router.
 
@@ -30,7 +30,7 @@ Updated December 29, 2026. Phases 1 to 4 are in review.
 | Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                             |
 | Copy            | Typed files in `app/content/`. Components hold no text of their own                                     |
 | Lint and format | Biome                                                                                                   |
-| Hosting         | Coolify, with a `/healthz` check                                                                        |
+| Hosting         | Coolify, from GitHub through its GitHub App. No Dockerfile. Settings are under Launch                   |
 | Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `images`, `images:share`, `toolkit:css` |
 
 ### Choices for this site
@@ -120,7 +120,7 @@ docs/PLAN.md            this plan, kept up to date
 
 ## Phases
 
-Done so far: 1 to 4. Next: 5.
+Done so far: 1 to 4, and the setup for 5. Next: a test deploy.
 
 The whole refactor is a stack of pull requests, one per phase, each built on the one before:
 
@@ -176,15 +176,35 @@ The pages leave out three things from the mockup until the real ones exist: the 
 
 ### 5. Launch
 
-1. Add the missing answers, character and portrait, or decide to launch without them. Replace the stand-in images.
-2. Deploy to a Coolify preview address and review it on a real phone and Mac.
-3. Tag the last SvelteKit commit `sveltekit-final`.
-4. Merge the stack into `main`, deploy, and point the domain at it if the host has changed.
-5. Submit `sitemap.xml` in Google Search Console.
-6. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
-7. Update the homepage link on GitHub, which still points to a dead Vercel address.
+**Coolify settings.** Create a new application, so the old site keeps running until the switch.
 
-**To roll back:** redeploy `sveltekit-final`. There is no database, so nothing else needs undoing.
+| Setting         | Value                                                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Source          | This repository, through the GitHub App                                                                               |
+| Branch          | `redesign/5-launch` to try it, then `main`                                                                            |
+| Build pack      | Railpack. It reads the Bun version from `package.json`                                                                |
+| Install command | `bun install --frozen-lockfile`                                                                                       |
+| Build command   | `bun run build`                                                                                                       |
+| Start command   | `bun run start`                                                                                                       |
+| Port            | `3000`                                                                                                                |
+| Health check    | `/healthz`                                                                                                            |
+| `SITE_URL`      | The exact address people use, starting with `https://`. The site won't start without it, and forms fail if it's wrong |
+
+Start with `bun run start`, not `bun run dev`. The dev server skips the redirects, security headers and compression.
+
+**Steps**
+
+1. Deploy `redesign/5-launch` to a test address, with `SITE_URL` set to that address. Review it in Safari on a Mac and a phone.
+2. Add the missing answers, character and portrait, or launch without them. Replace the stand-in images.
+3. Tag the last SvelteKit commit `sveltekit-final`.
+4. Merge the stack into `main` from the bottom up. Turn off automatic deploys of `main` until the last one is in.
+5. Switch the application to `main`, set `SITE_URL` to `https://kevinperezut.me`, deploy, and move the domain to it.
+6. Make sure Cloudflare doesn't cache pages. They depend on the light and dark cookie.
+7. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
+8. Submit `sitemap.xml` in Google Search Console.
+9. Update the homepage link on GitHub, which still points to a dead Vercel address.
+
+**To roll back:** point the domain back at the old application. There is no database, so nothing else needs undoing.
 
 ## Checks to carry over from the mockup
 
@@ -213,7 +233,6 @@ The pages leave out three things from the mockup until the real ones exist: the 
 
 | Needed                                                      | Why                                                                              |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Is Coolify the right host?                                  | The plan assumes so                                                              |
 | Your own character art                                      | Apple's Memoji terms appear to cover personal, non-commercial use only           |
 | A portrait photo                                            | About has a place for one beside Experience                                      |
 | Fresh Admiral screenshots                                   | The current ones show an old name                                                |

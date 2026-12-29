@@ -3,6 +3,7 @@
 @import "@fontsource-variable/inter/opsz.css";
 @import "./tokens.css";
 @import "./base.css";
+@import "./art.css";
 
 @source not "../**/*.test.ts";
 @source not "../**/*.test.tsx";

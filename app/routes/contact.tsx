@@ -8,8 +8,13 @@ import { pageMeta } from "~/lib/seo";
 import { lead } from "~/styles/classes";
 import type { Route } from "./+types/contact";
 
-export const meta: Route.MetaFunction = () =>
-  pageMeta({ title: contact.pageTitle, description: contact.description });
+export const meta: Route.MetaFunction = ({ matches }) =>
+  pageMeta({
+    path: "/contact",
+    matches,
+    title: contact.pageTitle,
+    description: contact.description,
+  });
 
 // The "I'm building" box posts here. Nothing is stored or logged; the words
 // only come back as part of the email link.

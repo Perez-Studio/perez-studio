@@ -6,6 +6,8 @@
     "dev": "bun --bun react-router dev",
     "build": "bun --bun react-router build",
     "start": "NODE_ENV=production bun run server.ts",
+    "images": "bun run scripts/export-images.ts && biome check --write app/content/images.ts",
+    "images:share": "bun run scripts/share-images.ts",
     "toolkit:css": "bun run scripts/toolkit-css.ts",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "biome check .",

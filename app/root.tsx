@@ -1,3 +1,4 @@
+import inter from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
@@ -18,11 +19,19 @@ import "./styles/app.css";
 import type { Route } from "./+types/root";
 
 export const links: Route.LinksFunction = () => [
+  // Fetched early, so text never changes shape as the page appears.
+  { rel: "preload", href: inter, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+  { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 ];
 
 export function loader({ request }: Route.LoaderArgs) {
-  return { mode: readMode(request.headers.get("Cookie")) };
+  return {
+    mode: readMode(request.headers.get("Cookie")),
+    // server.ts sets this to SITE_URL's address.
+    siteUrl: new URL(request.url).origin,
+  };
 }
 
 export function Layout({ children }: { children: ReactNode }) {

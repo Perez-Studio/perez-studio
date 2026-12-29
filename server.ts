@@ -1,6 +1,7 @@
 import { resolve, sep } from "node:path";
 import { createRequestHandler, RouterContextProvider, type ServerBuild } from "react-router";
 import { nonceContext } from "./app/lib/request-context";
+import { compress } from "./server/compress";
 import { getEnv } from "./server/env";
 import { findRedirect } from "./server/redirects";
 import { applySecurityHeaders, createNonce } from "./server/security/headers";
@@ -78,11 +79,14 @@ export function createFetchHandler({
       headers.set("Cache-Control", PAGE_CACHE);
     }
     applySecurityHeaders(headers, { nonce, production });
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
-      headers,
-    });
+    return compress(
+      request,
+      new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      }),
+    );
   };
 }
 

@@ -24,6 +24,8 @@ bun run typecheck
 bun run lint
 bun run format
 bun run test       # builds first; the tests need a fresh build
+bun run images       # after changing a master in images/
+bun run images:share # after changing a project's name, line or cover; needs Chrome
 bun run toolkit:css  # after adding or removing a tool in app/content/tools.ts
 ```
 
@@ -37,14 +39,14 @@ app/
   routes/             one file per page
   content/            all copy, as typed objects
   components/         shared parts: header, footer, bands, icons
-  images/             images the pages import, listed in content/images.ts
+  images/             written by bun run images, except icons/
   lib/                shared helpers
   styles/             tokens.css (every color), Tailwind entry, base styles, shared class lists
-scripts/              writes styles/toolkit.css
+scripts/              writes images, share images and styles/toolkit.css
 server/               settings, redirects, security headers
 server.ts             production server on Bun
 test/                 shared test helpers
-static/               image originals from the old site; not served
+images/               one master per picture; bun run images writes the sizes
 ```
 
 ## Rules
@@ -54,6 +56,8 @@ static/               image originals from the old site; not served
 - Every page renders on the server. Never add `clientLoader`, `clientAction` or a client-only page.
 - Read settings only through `server/env.ts`, and never put anything private in loader data.
 - The security policy blocks inline styles and scripts. Never use the `style` prop.
+- A new page goes in `PAGES` in `app/lib/seo.ts` and uses `pageMeta`, which sets its title, canonical link and share image.
+- Show photos with `Photo`, which offers the browser several sizes.
 - Old addresses redirect from `server/redirects.ts`. The dev server doesn't run them; the tests do.
 
 ### Colors and modes

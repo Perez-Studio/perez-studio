@@ -8,7 +8,13 @@ import { filterProjects, projectsPage } from "~/content/projects";
 import { pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/projects";
 
-export const meta: Route.MetaFunction = () => pageMeta(projectsPage);
+export const meta: Route.MetaFunction = ({ matches }) =>
+  pageMeta({
+    path: "/projects",
+    title: projectsPage.title,
+    description: projectsPage.description,
+    matches,
+  });
 
 export default function Projects() {
   const [params] = useSearchParams();
@@ -36,7 +42,7 @@ export default function Projects() {
                 <span className="tablet:sticky tablet:top-21 self-start pt-0.5 text-[1.1875rem] font-semibold">
                   {project.year}
                 </span>
-                <ProjectCard project={project} first={index === 0} />
+                <ProjectCard project={project} size="list" first={index === 0} />
               </li>
             ))}
           </ul>

@@ -2,14 +2,15 @@ import { Band } from "~/components/Band";
 import { EntryList } from "~/components/EntryList";
 import { Icon } from "~/components/Icon";
 import { PageIntro } from "~/components/PageIntro";
+import { Photo } from "~/components/Photo";
 import { StoryRow } from "~/components/StoryRow";
 import { Toolkit } from "~/components/Toolkit";
 import { about } from "~/content/about";
 import { pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/about";
 
-export const meta: Route.MetaFunction = () =>
-  pageMeta({ title: about.pageTitle, description: about.description });
+export const meta: Route.MetaFunction = ({ matches }) =>
+  pageMeta({ path: "/about", matches, title: about.pageTitle, description: about.description });
 
 const mark = "size-12 rounded-[24%] shadow-logo ring-1 ring-edge tablet:size-14";
 
@@ -86,13 +87,11 @@ export default function About() {
         <ul className="tablet:grid-cols-3 grid gap-[clamp(1.5rem,3vw,2.5rem)]">
           {places.list.map((place) => (
             <li key={place.name}>
-              <img
-                src={place.image.src}
-                width={place.image.width}
-                height={place.image.height}
+              <Photo
+                image={place.image}
                 alt={place.image.alt}
-                loading="lazy"
-                className="mb-3.5 aspect-4/3 w-full rounded-[18px] object-cover"
+                size="third"
+                className="mb-3.5 rounded-[18px]"
               />
               <h3>{place.name}</h3>
               <p className="text-quiet leading-[1.35]">{place.years}</p>

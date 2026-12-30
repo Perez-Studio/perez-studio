@@ -120,7 +120,7 @@ docs/PLAN.md            this plan, kept up to date
 
 ## Phases
 
-Done so far: 1 to 4, and the setup for 5. Next: a test deploy.
+Done so far: 1 to 4, and the setup for 5. Next: review the site locally, then launch.
 
 The whole refactor is a stack of pull requests, one per phase, each built on the one before:
 
@@ -176,35 +176,35 @@ The pages leave out three things from the mockup until the real ones exist: the 
 
 ### 5. Launch
 
-**Coolify settings.** Create a new application, so the old site keeps running until the switch.
+**Coolify settings.** Change these on the existing application at launch. There is no test deployment; review happens locally.
 
-| Setting         | Value                                                                                                                 |
-| --------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Source          | This repository, through the GitHub App                                                                               |
-| Branch          | `redesign/5-launch` to try it, then `main`                                                                            |
-| Build pack      | Railpack. It reads the Bun version from `package.json`                                                                |
-| Install command | `bun install --frozen-lockfile`                                                                                       |
-| Build command   | `bun run build`                                                                                                       |
-| Start command   | `bun run start`                                                                                                       |
-| Port            | `3000`                                                                                                                |
-| Health check    | `/healthz`                                                                                                            |
-| `SITE_URL`      | The exact address people use, starting with `https://`. The site won't start without it, and forms fail if it's wrong |
+| Setting         | Value                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Source          | This repository, through the GitHub App                                                  |
+| Branch          | `main`                                                                                   |
+| Build pack      | Railpack. It reads the Bun version from `package.json`                                   |
+| Install command | `bun install --frozen-lockfile`                                                          |
+| Build command   | `bun run build`                                                                          |
+| Start command   | `bun run start`                                                                          |
+| Port            | `3000`                                                                                   |
+| Health check    | `/`, as it is now. The old site answers there too, so a rollback still passes            |
+| `SITE_URL`      | `https://kevinperezut.me`. The site won't start without it, and forms fail if it's wrong |
 
 Start with `bun run start`, not `bun run dev`. The dev server skips the redirects, security headers and compression.
 
 **Steps**
 
-1. Deploy `redesign/5-launch` to a test address, with `SITE_URL` set to that address. Review it in Safari on a Mac and a phone.
+1. Review the site from a local production build (`bun run build`, then `bun run start`), in Safari on a Mac and a phone.
 2. Add the missing answers, character and portrait, or launch without them. Replace the stand-in images.
 3. Tag the last SvelteKit commit `sveltekit-final`.
-4. Merge the stack into `main` from the bottom up. Turn off automatic deploys of `main` until the last one is in.
-5. Switch the application to `main`, set `SITE_URL` to `https://kevinperezut.me`, deploy, and move the domain to it.
+4. Merge the stack into `main` from the bottom up. Turn off automatic deploys of `main` first.
+5. Change the Coolify settings above, redirect `www` to the main address, deploy, then turn automatic deploys back on. If the build or health check fails, Coolify keeps the old site running.
 6. Make sure Cloudflare doesn't cache pages. They depend on the light and dark cookie.
 7. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
 8. Submit `sitemap.xml` in Google Search Console.
 9. Update the homepage link on GitHub, which still points to a dead Vercel address.
 
-**To roll back:** point the domain back at the old application. There is no database, so nothing else needs undoing.
+**To roll back:** redeploy the previous image from the application's Rollback page in Coolify. If it's no longer listed, deploy `sveltekit-final` with the old npm commands. There is no database, so nothing else needs undoing.
 
 ## Checks to carry over from the mockup
 

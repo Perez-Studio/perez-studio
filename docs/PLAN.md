@@ -106,17 +106,17 @@ docs/PLAN.md            this plan, kept up to date
 
 ### Pages and redirects
 
-| New page                            | Old addresses that redirect to it (301)               |
-| ----------------------------------- | ----------------------------------------------------- |
-| `/`                                 | `/sales`                                              |
-| `/projects`                         |                                                       |
-| `/projects/admiral`                 | `/projects/admiral-ai`                                |
-| `/projects/contest-every-race`      | `/projects/cer-website`                               |
-| `/projects/swiftflow`               | Unchanged                                             |
-| `/projects/hispanic-heritage-month` | Unchanged                                             |
-| `/about`                            | `/tools` and every `/tools/…` page                    |
-| `/contact`                          | Unchanged                                             |
-| `/`                                 | `/blog` and its four posts (to confirm before launch) |
+| New page                            | Old addresses that redirect to it (301) |
+| ----------------------------------- | --------------------------------------- |
+| `/`                                 | `/sales`                                |
+| `/projects`                         |                                         |
+| `/projects/admiral`                 | `/projects/admiral-ai`                  |
+| `/projects/contest-every-race`      | `/projects/cer-website`                 |
+| `/projects/swiftflow`               | Unchanged                               |
+| `/projects/hispanic-heritage-month` | Unchanged                               |
+| `/about`                            | `/tools` and every `/tools/…` page      |
+| `/contact`                          | Unchanged                               |
+| `/`                                 | `/blog` and its four posts              |
 
 ## Phases
 
@@ -239,7 +239,6 @@ Start with `bun run start`, not `bun run dev`. The dev server skips the redirect
 | Final SwiftFlow icon                                        | It looks a lot like Apple's Swift logo                                           |
 | Proper Contest Every Race and Hispanic Heritage Month icons | The current ones are cropped from artwork                                        |
 | Answers to the four questions below                         | Each adds a line to a project's "One hard decision". The text works without them |
-| OK to drop the four old blog posts                          | They would redirect to the home page                                             |
 
 The four questions:
 
@@ -257,5 +256,5 @@ The four questions:
 
 ## Not in this plan
 
-- **A blog.** Decided against for launch.
+- **A blog.** Decided against for launch. The four old posts are dropped, and their addresses lead to the home page.
 - **Shrinking the Git history.** Old images make it about 455 MB. Fixing that means rewriting shared history, so it should be its own decision.

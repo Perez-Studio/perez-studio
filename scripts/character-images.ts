@@ -1,6 +1,7 @@
 // Draws the still pictures of the character with the same code that animates
 // him, using Chrome. Run `bun run images:character` after changing him or a
-// pose. Set CHROME if Chrome isn't found.
+// pose. Add names, like character-call, to redraw only those. Set CHROME if
+// Chrome isn't found.
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,11 +14,13 @@ const chrome = findChrome();
 const temporary = mkdtempSync(join(tmpdir(), "character-"));
 
 // Drawn at twice the size, then halved, for smooth edges.
+const only = process.argv.slice(2);
 const pictures = [
   { file: "character-wave", pose: "waving", width: 990, height: Math.round(990 / PEEK) },
+  { file: "character-hello", pose: "hello", width: 800, height: 800 },
   { file: "character-call", pose: "callMe", width: 860, height: 860 },
   { file: "character-laptop", pose: "behindLaptop", width: 860, height: 860 },
-];
+].filter(({ file }) => only.length === 0 || only.includes(file));
 
 try {
   const bundle = await Bun.build({ entrypoints: [join(import.meta.dir, "character-still.ts")] });

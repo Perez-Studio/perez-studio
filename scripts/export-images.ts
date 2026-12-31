@@ -19,6 +19,7 @@ const widths: Record<string, number[]> = {
   provo: [400, 800, 1200],
   "san-diego": [400, 800, 1200],
   "character-wave": [330, 660, 990],
+  "character-hello": [300, 600, 800],
   "character-call": [430, 860],
   "character-laptop": [430, 860],
 };

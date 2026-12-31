@@ -1,11 +1,11 @@
 import { fit } from "../app/character/frame";
-import { behindLaptop, callMe, waving } from "../app/character/poses";
+import { behindLaptop, callMe, hello, waving } from "../app/character/poses";
 import { buildGeometry, create } from "../app/character/rig";
 
 // Runs in Chrome for scripts/character-images.ts and draws one pose. The pose and
 // size come in the address, because headless Chrome reports a shorter window
 // than the picture it saves.
-const poses = { waving, callMe, behindLaptop };
+const poses = { waving, hello, callMe, behindLaptop };
 const [name, width, height] = location.hash.slice(1).split(",");
 const canvas = document.body.appendChild(document.createElement("canvas"));
 const work = buildGeometry(true);

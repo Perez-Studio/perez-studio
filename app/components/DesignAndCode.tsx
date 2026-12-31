@@ -1,5 +1,7 @@
+import { images } from "~/content/images";
+
 // The picture on Home's About card: a design canvas on the left, an editor on
-// the right. Its colors are part of the drawing, so they aren't tokens.
+// the right, and the character waving between them. Its colors are part of the drawing, so they aren't tokens.
 export function DesignAndCode() {
   return (
     <>
@@ -178,6 +180,16 @@ export function DesignAndCode() {
           </g>
         </svg>
       </span>
+      <img
+        className="art-person"
+        src={images.characterHello.src}
+        srcSet={images.characterHello.srcSet}
+        sizes="260px"
+        width={images.characterHello.width}
+        height={images.characterHello.height}
+        alt=""
+        loading="lazy"
+      />
     </>
   );
 }

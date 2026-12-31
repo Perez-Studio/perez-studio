@@ -124,6 +124,9 @@ export const waving: Pose = {
   props: [],
 };
 
+// The same wave, framed to the waist for the card on Home.
+export const hello: Pose = { ...waving, vh: 2.9, vx: 0.97, vy: -0.95 };
+
 export const callMe: Pose = {
   yaw: -21.4,
   pitch: 9.9,
@@ -202,23 +205,23 @@ export const callMe: Pose = {
   L: {
     on: 1,
     arm: 1,
-    x: 1.897,
-    y: -0.387,
-    z: 1.28,
-    rx: -2.25,
-    ry: 160.75,
-    rz: -100.35,
-    el: 64,
-    up: -0.048,
-    s: 0.894,
+    x: 2.16,
+    y: -0.92,
+    z: 1,
+    rx: 0,
+    ry: 185,
+    rz: -80,
+    el: 4,
+    up: 0,
+    s: 0.96,
     f0: 0,
-    f1: 1,
-    f2: 1,
-    f3: 1,
-    f4: 0.04,
-    sp: 0.6,
+    f1: 0.62,
+    f2: 0.66,
+    f3: 0.7,
+    f4: 0.08,
+    sp: 0.15,
     ti: 0,
-    to: 1,
+    to: 0.75,
     cr: 0,
   },
   R: {

@@ -25,6 +25,9 @@ import cer1440 from "~/images/cer-1440.webp";
 import cer2240 from "~/images/cer-2240.webp";
 import characterCall430 from "~/images/character-call-430.webp";
 import characterCall860 from "~/images/character-call-860.webp";
+import characterHello300 from "~/images/character-hello-300.webp";
+import characterHello600 from "~/images/character-hello-600.webp";
+import characterHello800 from "~/images/character-hello-800.webp";
 import characterLaptop430 from "~/images/character-laptop-430.webp";
 import characterLaptop860 from "~/images/character-laptop-860.webp";
 import characterWave330 from "~/images/character-wave-330.webp";
@@ -138,6 +141,12 @@ export const images = {
     srcSet: `${characterCall430} 430w, ${characterCall860} 860w`,
     width: 860,
     height: 860,
+  },
+  characterHello: {
+    src: characterHello800,
+    srcSet: `${characterHello300} 300w, ${characterHello600} 600w, ${characterHello800} 800w`,
+    width: 800,
+    height: 800,
   },
   characterLaptop: {
     src: characterLaptop860,

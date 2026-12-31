@@ -32,6 +32,17 @@ describe("the character", () => {
     }
   });
 
+  it("waves on Home's About card too", async () => {
+    const [, card] = (await html("/")).split(`aria-label="${home.halves.about}"`);
+    expect(card?.split("</a>")[0]).toContain("character-hello");
+  });
+
+  it("starts fully below the line, so no hair shows before he rises", async () => {
+    const [sheet] = [...new Glob("root-*.css").scanSync("build/client/assets")];
+    const css = await (await get(`/assets/${sheet}`)).text();
+    expect(css).toMatch(/@keyframes rise\{(0%|from)\{transform:translateY\(100%\)\}\}/);
+  });
+
   it("never makes a page wait for the 3D code", async () => {
     const [stage] = [...new Glob("stage-*.js").scanSync("build/client/assets")];
     expect(stage).toBeDefined();

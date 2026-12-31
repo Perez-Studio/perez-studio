@@ -170,6 +170,7 @@ The pages leave out two things from the mockup until the real ones exist: the po
 **Character**
 
 - He comes from Face Studio, and is drawn in code with three.js. `app/character/rig.js` is the studio's code, trimmed to what the site shows. It uses three.js 0.128, the version it was made for; later versions change its colors and shaders.
+- Home shows him twice: peeking over the top section's bottom edge, and as a still on the "More about me" card.
 - `bun run images:character` draws the stills with that same code, so the still and the live version line up. It needs Chrome.
 - The 3D code is one file of about 146 KB compressed. It loads only on Home, after the page, and never when the visitor prefers reduced motion. Without a graphics chip, the still stays.
 - He waves for 3.8 seconds when he comes into view or the pointer reaches him, then nothing runs.

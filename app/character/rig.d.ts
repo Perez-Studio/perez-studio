@@ -19,10 +19,10 @@ export type Rig = {
   render(): void;
 };
 
-// `fine` gives the hair more detail, for large still pictures. `thumb` is where
-// the thumb is built: "out" suits poses where it stands away from the palm.
+// `fine` gives the hair more detail, for large still pictures. `hand` picks
+// the build: "open", or "call" for the call-me pose.
 export function buildGeometry(options?: {
   fine?: boolean;
-  thumb?: "rest" | "out";
+  hand?: "open" | "call";
 }): Generator<undefined, Shapes>;
 export function create(canvas: HTMLCanvasElement, shapes: Shapes): Rig;

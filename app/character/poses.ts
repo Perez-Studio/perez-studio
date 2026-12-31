@@ -127,7 +127,7 @@ export const waving: Pose = {
 // The same wave, framed to the waist for the card on Home.
 export const hello: Pose = { ...waving, vh: 2.9, vx: 0.97, vy: -0.95 };
 
-// Drawn with the thumb built outwards, so `to` and `ti` stay at 0.
+// Drawn with the "call" hand, so `to` and `ti` stay at 0.
 export const callMe: Pose = {
   yaw: -21.4,
   pitch: 9.9,
@@ -200,25 +200,28 @@ export const callMe: Pose = {
   blown: 0,
   bd: 1,
   byaw: -41,
-  vh: 2.45,
-  vx: -0.45,
-  vy: -0.62,
+  vh: 2.76,
+  vx: -0.57,
+  vy: -0.8,
   L: {
     on: 1,
     arm: 1,
-    x: 2.16,
-    y: -0.92,
+    x: 2.1,
+    y: -0.85,
     z: 1,
+    // The forearm ends this far behind the hand, so the two never cut through
+    // each other
+    tk: 0.22,
     rx: 0,
-    ry: 185,
-    rz: -80,
-    el: 4,
+    ry: 176,
+    rz: -84,
+    el: 38,
     up: 0,
-    s: 0.96,
+    s: 1.12,
     f0: 0,
-    f1: 0.62,
-    f2: 0.66,
-    f3: 0.7,
+    f1: 0.72,
+    f2: 0.75,
+    f3: 0.78,
     f4: 0.08,
     sp: 0.15,
     ti: 0,

@@ -269,21 +269,27 @@ const earGeo = () => nets((x, y, z) => { const tap = 1 + .22 * y / .38; let d = 
 const F = [ /* index, middle, ring, little: knuckle, direction the mesh is built in, resting direction, lengths, radius */
   { k: [.318, .68, 0], a: -13, a0: -6, l: [.28, .2, .16], r: [.111, .105, .093] }, { k: [.107, .74, .01], a: -4, a0: -1.5, l: [.31, .22, .17], r: [.113, .107, .094] },
   { k: [-.106, .7, 0], a: 6, a0: 4.5, l: [.29, .2, .16], r: [.109, .102, .09] }, { k: [-.305, .6, -.01], a: 17, a0: 12, l: [.22, .15, .14], r: [.098, .092, .08] }];
-/* The thumb is built where it will be seen. "rest" lies along the palm. "out" stands away from it, because
-   swinging the resting thumb that far stretches the skin between it and the index finger into a flat sheet.
-   web: how softly it blends into the palm; keep `to` and `ti` at 0 with "out". */
-const THUMBS = {
-  rest: { pts: [[.22, .17, .05], [.45, .4, .09], [.59, .57, .11], [.68, .72, .115]], r: [0.159, 0.138, 0.129, 0.112], web: .09 },
-  out: { pts: [[.14, .05, .04], [.48, .12, .08], [.7, .21, .09], [.86, .34, .08]], r: [.17, .142, .134, .118], web: .2 }
+/* Two builds of the hand. "open" is the studio's, for open poses. "call" is for the call-me pose: its thumb runs
+   along the edge of the palm and stands up beside the index knuckle, the palm tapers to the wrist, and the little
+   finger is thicker. Swinging the open hand's thumb that far would stretch the skin beside it into a flat sheet,
+   so "call" needs `to` and `ti` at 0.
+   web: how softly the thumb blends into the palm; palm: where its parts start, and how wide. */
+const HANDS = {
+  open: { thumb: [[.22, .17, .05], [.45, .4, .09], [.59, .57, .11], [.68, .72, .115]], tr: [.159, .138, .129, .112], web: .09, little: [.098, .098, .092, .08],
+    palm: { wrist: .19, back: [.1, .18], ball: [.12, .19], heel: [.15, .16] } },
+  call: { thumb: [[.02, .2, .03], [.36, .45, .07], [.58, .56, .09], [.74, .66, .08]], tr: [.16, .17, .15, .14], web: .12, little: [.108, .108, .104, .096],
+    palm: { wrist: .2, back: [.2, .16], ball: [.2, .16], heel: [.2, .15] } }
 };
-const chains = [{ ...THUMBS.rest }];
+let HAND = HANDS.open;
+const chains = [{ pts: HAND.thumb, r: HAND.tr }];
 F.forEach(f => { const s = -Math.sin(f.a * rad), c = Math.cos(f.a * rad), p = [f.k]; f.l.forEach((l, i) => p.push([p[i][0] + s * l, p[i][1] + c * l, p[i][2]])); chains.push({ pts: p, r: [f.r[0], ...f.r] }); });
 const chainD = (c, x, y, z) => { let d = 9; for (let i = 0; i < 3; i++) d = Math.min(d, cap(x, y, z, c.pts[i], c.pts[i + 1], c.r[i], c.r[i + 1])); return d; };
-function palmD(x, y, z) { const zz = z * 1.12; let d = cap(x, y, zz, [0, .02, 0], [0, .2, 0], .19, .225);
-  for (let i = 0; i < 4; i++) d = smin(d, cap(x, y, zz, [F[i].k[0] * .55, .1, 0], [F[i].k[0] * .97, F[i].k[1] - .05, 0], .18, .135), .16);
-  d = smin(d, cap(x, y, zz, [.1, .12, .06], [.29, .3, .1], .19, .155), .1); return smin(d, cap(x, y, zz, [-.13, .15, .05], [-.23, .42, .04], .16, .14), .08); }
+const useHand = name => { HAND = HANDS[name]; chains[0].pts = HAND.thumb; chains[0].r = HAND.tr; chains[4].r = HAND.little; };
+function palmD(x, y, z) { const { wrist, back, ball, heel } = HAND.palm, zz = z * 1.12; let d = cap(x, y, zz, [0, .02, 0], [0, .2, 0], wrist, .225);
+  for (let i = 0; i < 4; i++) d = smin(d, cap(x, y, zz, [F[i].k[0] * .55, back[0], 0], [F[i].k[0] * .97, F[i].k[1] - .05, 0], back[1], .135), .16);
+  d = smin(d, cap(x, y, zz, [.1, ball[0], .06], [.29, .3, .1], ball[1], .155), .1); return smin(d, cap(x, y, zz, [-.13, heel[0], .05], [-.23, .42, .04], heel[1], .14), .08); }
 function* handGeo() {
-  const f = (x, y, z) => { const p = palmD(x, y, z); let d = p; if (y > .42 && x < .62) { let m = 9; for (let i = 1; i < 5; i++) m = Math.min(m, chainD(chains[i], x, y, z)); d = smin(d, m, .07); } return smin(d, chainD(chains[0], x, y, z), chains[0].web); };
+  const f = (x, y, z) => { const p = palmD(x, y, z); let d = p; if (y > .42 && x < .62) { let m = 9; for (let i = 1; i < 5; i++) m = Math.min(m, chainD(chains[i], x, y, z)); d = smin(d, m, .07); } return smin(d, chainD(chains[0], x, y, z), HAND.web); };
   const g = yield* nets(f, [-.72, -.4, -.3], [1.15, 1.6, .36], .026), p = g.attributes.position, si = [], sw = [], WT = new Float32Array(p.count * 16);
   const bend = (s, L, w) => sst(-w, w, s - L);
   for (let v = 0; v < p.count; v++) { if (v % 400 === 0) yield; const x = p.getX(v), y = p.getY(v), z = p.getZ(v); let b = 0, bd = 9;
@@ -370,8 +376,8 @@ const tongueGeo = () => nets((x, y, z) => { const zz = z + .25 * Math.max(-y, 0)
 
 /* ---------- assemble ---------- */
 /* yields between slices of work and returns every shape create() needs */
-export function* buildGeometry({ fine = false, thumb = "rest" } = {}) {
-  Object.assign(chains[0], THUMBS[thumb]);
+export function* buildGeometry({ fine = false, hand: build = "open" } = {}) {
+  useHand(build);
   const head = yield* headGeo(), hair = yield* hairGeo(fine), ear = yield* earGeo(), hand = yield* handGeo(); yield;
   const tongue = yield* tongueGeo(), torso = torsoGeo(); yield; return { head, hair, ear, hand, tongue, torso, neck: neckGeo() };
 }
@@ -410,7 +416,7 @@ export function create(canvas, geo) {
     body.visible = p.bd > .02; body.position.y = .42 - (1 - p.bd) * 3; body.rotation.y = p.byaw * rad; body.scale.set(1 + br * .004, 1, 1 + br * .012);
     ['L', 'R'].forEach(k => { const h = p[k], m = hands[k], s = k === 'L' ? -1 : 1; m.visible = h.on > .02; arms[k].g.visible = false; if (!m.visible && p.bd <= .02) return;
       const bob = h.arm > .5 ? 0 : br * .012; m.position.set(-h.x, h.y + bob - (1 - h.on) * 1.5, h.z); m.rotation.set(h.rx * rad, h.ry * rad, h.rz * rad); m.scale.setScalar(h.s * mix(.6, 1, h.on)); m.pose_(h);
-      if (h.arm > .5 && p.bd > .02) { arms[k].g.visible = true; const S = V3(s * .86, -2.26 + lift(h.up || 0) + body.position.y, -.14).applyAxisAngle(V3(0, 1, 0), p.byaw * rad), Wr = V3(s * h.x, h.y - (1 - h.on) * 1.5, h.z), up = V3(0, 1, 0).applyEuler(m.rotation); if (s > 0) up.x *= -1; arms[k].set(S, Wr, s, h.el, up.multiplyScalar(-1), p.byaw * rad); }
+      if (h.arm > .5 && p.bd > .02) { arms[k].g.visible = true; const S = V3(s * .86, -2.26 + lift(h.up || 0) + body.position.y, -.14).applyAxisAngle(V3(0, 1, 0), p.byaw * rad), Wr = V3(s * h.x, h.y - (1 - h.on) * 1.5, h.z - (h.tk || 0)), up = V3(0, 1, 0).applyEuler(m.rotation); if (s > 0) up.x *= -1; arms[k].set(S, Wr, s, h.el, up.multiplyScalar(-1), p.byaw * rad); }
       else if (p.bd > .02) { arms[k].g.visible = true; const S = V3(s * .84, -2.26 + body.position.y, -.14).applyAxisAngle(V3(0, 1, 0), p.byaw * rad); arms[k].set(S, S.clone().add(V3(s * .42, -3.5, .15)), s, 0, V3(0, 1, 0), p.byaw * rad); } });
     live.forEach(o => o.visible = false); live = []; const n = {};
     p.props.forEach(q => { const i = n[q.k] = (n[q.k] || 0) + 1, key = q.k + i; let o = pool[key]; if (!o) { o = pool[key] = PROPS[q.k].b(); o.traverse(c => { c.castShadow = false; }); } const par = q.w ? world : head; if (o.parent !== par) par.add(o); o.visible = true; live.push(o); o.position.set(q.x, q.y, q.z); o.rotation.set((q.rx || 0) * rad, (q.ry || 0) * rad, (q.r || 0) * rad); o.scale.setScalar(Math.max(.001, q.s * (q.a === undefined ? 1 : q.a))); if (o.userData.spin) o.userData.spin.rotation.y = -t * .9; });

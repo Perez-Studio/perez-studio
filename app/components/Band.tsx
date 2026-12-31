@@ -4,6 +4,8 @@ const tones = { plain: "", gray: "bg-surface" };
 const spaces = {
   normal: "py-[clamp(3.5rem,7.5vw,6.5rem)]",
   slim: "py-[clamp(2rem,4vw,3rem)]",
+  // Art stands on the bottom edge.
+  art: "overflow-hidden pt-[clamp(2.5rem,4.4vw,3.75rem)]",
   none: "overflow-hidden",
 };
 

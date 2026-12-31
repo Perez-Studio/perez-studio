@@ -1,4 +1,5 @@
 import { Band } from "~/components/Band";
+import { CharacterPicture } from "~/components/CharacterPicture";
 import { EntryList } from "~/components/EntryList";
 import { Icon } from "~/components/Icon";
 import { PageIntro } from "~/components/PageIntro";
@@ -6,6 +7,7 @@ import { Photo } from "~/components/Photo";
 import { StoryRow } from "~/components/StoryRow";
 import { Toolkit } from "~/components/Toolkit";
 import { about } from "~/content/about";
+import { images } from "~/content/images";
 import { pageMeta } from "~/lib/seo";
 import type { Route } from "./+types/about";
 
@@ -18,7 +20,9 @@ export default function About() {
   const { story, experience, education, places, values } = about;
   return (
     <>
-      <PageIntro title={about.title} line={about.lead} />
+      <PageIntro title={about.title} line={about.lead}>
+        <CharacterPicture image={images.characterLaptop} alt={about.character} />
+      </PageIntro>
 
       <Band labelledBy="story">
         <StoryRow heading={story.heading} id="story">

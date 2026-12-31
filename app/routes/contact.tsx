@@ -1,8 +1,10 @@
 import { useRef } from "react";
 import { Band } from "~/components/Band";
+import { CharacterPicture } from "~/components/CharacterPicture";
 import { CopyEmail } from "~/components/CopyEmail";
 import { PageIntro } from "~/components/PageIntro";
 import { contact } from "~/content/contact";
+import { images } from "~/content/images";
 import { cleanIdea, mailLink } from "~/lib/idea";
 import { pageMeta } from "~/lib/seo";
 import { lead } from "~/styles/classes";
@@ -27,7 +29,9 @@ export default function Contact({ actionData }: Route.ComponentProps) {
   const idea = actionData?.idea ?? "";
   return (
     <>
-      <PageIntro title={contact.title} line={contact.lead} />
+      <PageIntro title={contact.title} line={contact.lead}>
+        <CharacterPicture image={images.characterCall} alt={contact.character} />
+      </PageIntro>
       <Band label={contact.emailLabel}>
         <div className="@container grid justify-items-start gap-[clamp(1.25rem,2.6vw,2rem)]">
           {/* Sized by the column, so the address always fits on one line. */}

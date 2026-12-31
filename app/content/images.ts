@@ -23,6 +23,13 @@ import cer640 from "~/images/cer-640.webp";
 import cer1080 from "~/images/cer-1080.webp";
 import cer1440 from "~/images/cer-1440.webp";
 import cer2240 from "~/images/cer-2240.webp";
+import characterCall430 from "~/images/character-call-430.webp";
+import characterCall860 from "~/images/character-call-860.webp";
+import characterLaptop430 from "~/images/character-laptop-430.webp";
+import characterLaptop860 from "~/images/character-laptop-860.webp";
+import characterWave330 from "~/images/character-wave-330.webp";
+import characterWave660 from "~/images/character-wave-660.webp";
+import characterWave990 from "~/images/character-wave-990.webp";
 import hhm640 from "~/images/hhm-640.webp";
 import hhm1080 from "~/images/hhm-1080.webp";
 import hhm1440 from "~/images/hhm-1440.webp";
@@ -125,6 +132,24 @@ export const images = {
     srcSet: `${cer640} 640w, ${cer1080} 1080w, ${cer1440} 1440w, ${cer2240} 2240w`,
     width: 2240,
     height: 826,
+  },
+  characterCall: {
+    src: characterCall860,
+    srcSet: `${characterCall430} 430w, ${characterCall860} 860w`,
+    width: 860,
+    height: 860,
+  },
+  characterLaptop: {
+    src: characterLaptop860,
+    srcSet: `${characterLaptop430} 430w, ${characterLaptop860} 860w`,
+    width: 860,
+    height: 860,
+  },
+  characterWave: {
+    src: characterWave990,
+    srcSet: `${characterWave330} 330w, ${characterWave660} 660w, ${characterWave990} 990w`,
+    width: 990,
+    height: 421,
   },
   hhm: {
     src: hhm2240,

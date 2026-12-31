@@ -1,8 +1,9 @@
 import { describe, expect, it } from "bun:test";
+import { Glob } from "bun";
 import { get, html, http, SITE } from "../../test/site";
 import { about } from "../content/about";
 import { contact } from "../content/contact";
-import { ideaBox } from "../content/home";
+import { home, ideaBox } from "../content/home";
 import { projects } from "../content/projects";
 import { toolkit } from "../content/tools";
 import { PAGES } from "../lib/seo";
@@ -17,6 +18,27 @@ describe("/", () => {
     for (const project of projects) {
       expect(page.includes(project.tag)).toBe(project.featured);
     }
+  });
+});
+
+describe("the character", () => {
+  it("is a still picture in the server's HTML on Home, About and Contact", async () => {
+    for (const [path, alt] of [
+      ["/", home.character],
+      ["/about", about.character],
+      ["/contact", contact.character],
+    ] as const) {
+      expect(await html(path)).toContain(`alt="${alt}"`);
+    }
+  });
+
+  it("never makes a page wait for the 3D code", async () => {
+    const [stage] = [...new Glob("stage-*.js").scanSync("build/client/assets")];
+    expect(stage).toBeDefined();
+    for (const path of ["/", "/about"]) expect(await html(path)).not.toContain("stage-");
+    const code = await get(`/assets/${stage}`, { headers: { "Accept-Encoding": "gzip" } });
+    // In bytes, compressed. three.js is most of it.
+    expect((await code.arrayBuffer()).byteLength).toBeLessThan(200_000);
   });
 });
 

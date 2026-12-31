@@ -25,6 +25,7 @@ bun run lint
 bun run format
 bun run test       # builds first; the tests need a fresh build
 bun run images       # after changing a master in images/
+bun run images:character # after changing the character or a pose; needs Chrome
 bun run images:share # after changing a project's name, line or cover; needs Chrome
 bun run toolkit:css  # after adding or removing a tool in app/content/tools.ts
 ```
@@ -38,6 +39,7 @@ app/
   routes.ts           every route
   routes/             one file per page
   content/            all copy, as typed objects
+  character/          the 3D character; rig.js is exported from Face Studio
   components/         shared parts: header, footer, bands, icons
   images/             written by bun run images, except icons/
   lib/                shared helpers
@@ -53,6 +55,7 @@ images/               one master per picture; bun run images writes the sizes
 
 ### Server rendering
 
+- three.js stays at 0.128 and loads only through `import("~/character/stage")`, never from a page directly.
 - Every page renders on the server. Never add `clientLoader`, `clientAction` or a client-only page.
 - Read settings only through `server/env.ts`, and never put anything private in loader data.
 - The security policy blocks inline styles and scripts. Never use the `style` prop.
@@ -62,7 +65,7 @@ images/               one master per picture; bun run images writes the sizes
 
 ### Colors and modes
 
-- Every color lives in `app/styles/tokens.css`, named by its job and written as `light-dark(light, dark)`. Tests fail on a color value anywhere else.
+- Every color lives in `app/styles/tokens.css`, named by its job and written as `light-dark(light, dark)`. Tests fail on a color value anywhere else. The character's own colors stay in `app/character/rig.js`.
 - Use tokens through Tailwind names: `bg-surface`, `text-quiet`, `border-line`. Never write `dark:` classes; the tokens already change with the mode.
 - A new pairing of text and background gets a case in `app/styles/tokens.test.ts`.
 - The footer switch sets `data-mode` on `<html>` and saves a cookie through `POST /mode`. The server reads it, so pages arrive in the right mode.

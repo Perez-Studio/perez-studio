@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!design", "!static", "!.claude", "!.nova"]
+    "includes": ["**", "!design", "!static", "!.claude", "!.nova", "!app/character/rig.js"]
   },
   "formatter": {
     "enabled": true,

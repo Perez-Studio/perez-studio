@@ -1,5 +1,6 @@
 export const contact = {
   title: "Say hello.",
+  character: "Cartoon Kevin making a “call me” gesture",
   lead: "A role, a project, or a question about one of my apps. I\u00a0read everything myself.",
   pageTitle: "Contact",
   description: "Email Kevin Perez about a role, a project or one of the apps.",

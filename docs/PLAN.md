@@ -1,6 +1,6 @@
 # Build plan: kevinperezut.me on Bun + React Router
 
-Updated December 29, 2026. Phases 1 to 4 are in review. The launch setup is ready.
+Updated December 31, 2026. Phases 1 to 4 are in review. The launch setup is ready.
 
 **Goal:** rebuild the site to match the [mockup](https://claude.ai/artifact/CBQpXizdBG9PhrxA6JDicW) in `Perez-Studio/perez-studio`, replacing SvelteKit with Bun + React Router.
 
@@ -19,19 +19,19 @@ Updated December 29, 2026. Phases 1 to 4 are in review. The launch setup is read
 
 ### The stack
 
-| Part            | Setup                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| Runtime         | Bun 1.4.2 or later for everything. No npm, npx, yarn or pnpm. Only `bun.lock` is committed              |
-| Framework       | React Router 8 in framework mode, routes listed in `app/routes.ts`                                      |
-| Rendering       | Every page renders on the server (`ssr: true`). No `clientLoader`, no client-only pages                 |
-| Server          | `server.ts` on Bun: static files, caching, security headers                                             |
-| UI              | React 19.3, TypeScript 7 in strict mode, `~/*` pointing at `app/`                                       |
-| Layout styling  | Tailwind 4 utilities for layout, spacing and type. Tailwind's default palette is off                    |
-| Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                             |
-| Copy            | Typed files in `app/content/`. Components hold no text of their own                                     |
-| Lint and format | Biome                                                                                                   |
-| Hosting         | Coolify, from GitHub through its GitHub App. No Dockerfile. Settings are under Launch                   |
-| Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `images`, `images:share`, `toolkit:css` |
+| Part            | Setup                                                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Runtime         | Bun 1.4.2 or later for everything. No npm, npx, yarn or pnpm. Only `bun.lock` is committed                                  |
+| Framework       | React Router 8 in framework mode, routes listed in `app/routes.ts`                                                          |
+| Rendering       | Every page renders on the server (`ssr: true`). No `clientLoader`, no client-only pages                                     |
+| Server          | `server.ts` on Bun: static files, caching, security headers                                                                 |
+| UI              | React 19.3, TypeScript 7 in strict mode, `~/*` pointing at `app/`                                                           |
+| Layout styling  | Tailwind 4 utilities for layout, spacing and type. Tailwind's default palette is off                                        |
+| Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                                                 |
+| Copy            | Typed files in `app/content/`. Components hold no text of their own                                                         |
+| Lint and format | Biome                                                                                                                       |
+| Hosting         | Coolify, from GitHub through its GitHub App. No Dockerfile. Settings are under Launch                                       |
+| Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `images`, `images:character`, `images:share`, `toolkit:css` |
 
 ### Choices for this site
 
@@ -162,9 +162,18 @@ Parts that need more than a straight copy:
 | Page transitions           | React Router's `viewTransition` links, with each project cover named in CSS, so it grows into its page. Works with the security policy                                                      |
 | Project filters            | Keep the choice in the URL (`/projects?kind=apps`), so it can be linked and works without JavaScript                                                                                        |
 | Copy email                 | Fall back to selecting the address when the browser refuses                                                                                                                                 |
+| Character                  | A still picture in the server's HTML on Home, About and Contact. On Home, a live 3D version takes over once the page is quiet, and waves. See Character below                               |
 | Logo and typing animations | Off when the visitor prefers reduced motion                                                                                                                                                 |
 
-The pages leave out three things from the mockup until the real ones exist: the character, the portrait frame, and the "Kevin to add" boxes. The questions from those boxes are under "What I need from you".
+The pages leave out two things from the mockup until the real ones exist: the portrait frame and the "Kevin to add" boxes. The questions from those boxes are under "What I need from you".
+
+**Character**
+
+- He comes from Face Studio, and is drawn in code with three.js. `app/character/rig.js` is the studio's code, trimmed to what the site shows. It uses three.js 0.128, the version it was made for; later versions change its colors and shaders.
+- `bun run images:character` draws the stills with that same code, so the still and the live version line up. It needs Chrome.
+- The 3D code is one file of about 146 KB compressed. It loads only on Home, after the page, and never when the visitor prefers reduced motion. Without a graphics chip, the still stays.
+- He waves for 3.8 seconds when he comes into view or the pointer reaches him, then nothing runs.
+- The security policy needed no change.
 
 ### 4. Images, search and sharing
 
@@ -195,7 +204,7 @@ Start with `bun run start`, not `bun run dev`. The dev server skips the redirect
 **Steps**
 
 1. Review the site from a local production build (`bun run build`, then `bun run start`), in Safari on a Mac and a phone.
-2. Add the missing answers, character and portrait, or launch without them. Replace the stand-in images.
+2. Add the missing answers and portrait, or launch without them. Replace the stand-in images.
 3. Tag the last SvelteKit commit `sveltekit-final`.
 4. Merge the stack into `main` from the bottom up. Turn off automatic deploys of `main` first.
 5. Change the Coolify settings above, redirect `www` to the main address, deploy, then turn automatic deploys back on. If the build or health check fails, Coolify keeps the old site running.
@@ -233,7 +242,6 @@ Start with `bun run start`, not `bun run dev`. The dev server skips the redirect
 
 | Needed                                                      | Why                                                                              |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Your own character art                                      | Apple's Memoji terms appear to cover personal, non-commercial use only           |
 | A portrait photo                                            | About has a place for one beside Experience                                      |
 | Fresh Admiral screenshots                                   | The current ones show an old name                                                |
 | Final SwiftFlow icon                                        | It looks a lot like Apple's Swift logo                                           |

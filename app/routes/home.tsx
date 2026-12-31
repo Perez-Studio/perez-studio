@@ -4,7 +4,9 @@ import { DesignAndCode } from "~/components/DesignAndCode";
 import { Icon } from "~/components/Icon";
 import { ProjectCard } from "~/components/ProjectCard";
 import { StoryRow } from "~/components/StoryRow";
+import { WavingCharacter } from "~/components/WavingCharacter";
 import { home } from "~/content/home";
+import { images } from "~/content/images";
 import { projects } from "~/content/projects";
 import { site } from "~/content/site";
 import { pageMeta } from "~/lib/seo";
@@ -18,8 +20,8 @@ export default function Home() {
   const { halves } = home;
   return (
     <>
-      <Band tone="gray" labelledBy="home-title">
-        <div className="grid justify-items-center gap-5 text-center">
+      <Band tone="gray" space="art" labelledBy="home-title">
+        <div className="grid justify-items-center gap-5 pt-2 text-center">
           <svg
             aria-hidden="true"
             viewBox="0 0 100 100"
@@ -50,6 +52,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        <WavingCharacter image={images.characterWave} alt={home.character} />
       </Band>
 
       <Band labelledBy="featured">

@@ -127,6 +127,7 @@ export const waving: Pose = {
 // The same wave, framed to the waist for the card on Home.
 export const hello: Pose = { ...waving, vh: 2.9, vx: 0.97, vy: -0.95 };
 
+// Drawn with the thumb built outwards, so `to` and `ti` stay at 0.
 export const callMe: Pose = {
   yaw: -21.4,
   pitch: 9.9,
@@ -221,7 +222,7 @@ export const callMe: Pose = {
     f4: 0.08,
     sp: 0.15,
     ti: 0,
-    to: 0.75,
+    to: 0,
     cr: 0,
   },
   R: {

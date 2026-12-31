@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { waving } from "./poses";
+import { callMe, waving } from "./poses";
 import { inSlices, isSoftware } from "./stage";
 import { WAVE_SECONDS, waveAt } from "./wave";
 
@@ -61,4 +61,8 @@ it("tells software drawing from a real graphics chip", () => {
   for (const name of ["Apple GPU", "ANGLE (NVIDIA, GeForce RTX 3060)", "Adreno (TM) 740"]) {
     expect(isSoftware(name)).toBe(false);
   }
+});
+
+it("never swings the call-me thumb, which would stretch the skin beside it", () => {
+  expect([callMe.L.to, callMe.L.ti]).toEqual([0, 0]);
 });

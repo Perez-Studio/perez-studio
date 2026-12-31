@@ -8,7 +8,7 @@ import { buildGeometry, create } from "../app/character/rig";
 const poses = { waving, hello, callMe, behindLaptop };
 const [name, width, height] = location.hash.slice(1).split(",");
 const canvas = document.body.appendChild(document.createElement("canvas"));
-const work = buildGeometry(true);
+const work = buildGeometry({ fine: true, thumb: name === "callMe" ? "out" : "rest" });
 let step = work.next();
 while (!step.done) step = work.next();
 const rig = create(canvas, step.value);

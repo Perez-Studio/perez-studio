@@ -206,16 +206,13 @@ export const callMe: Pose = {
   L: {
     on: 1,
     arm: 1,
-    x: 2.1,
+    x: 2.14,
     y: -0.85,
-    z: 1,
-    // The forearm ends this far behind the hand, so the two never cut through
-    // each other
-    tk: 0.22,
+    z: 0.6,
     rx: 0,
     ry: 176,
-    rz: -84,
-    el: 38,
+    rz: -76,
+    el: 50,
     up: 0,
     s: 1.12,
     f0: 0,

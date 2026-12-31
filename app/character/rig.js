@@ -269,16 +269,16 @@ const earGeo = () => nets((x, y, z) => { const tap = 1 + .22 * y / .38; let d = 
 const F = [ /* index, middle, ring, little: knuckle, direction the mesh is built in, resting direction, lengths, radius */
   { k: [.318, .68, 0], a: -13, a0: -6, l: [.28, .2, .16], r: [.111, .105, .093] }, { k: [.107, .74, .01], a: -4, a0: -1.5, l: [.31, .22, .17], r: [.113, .107, .094] },
   { k: [-.106, .7, 0], a: 6, a0: 4.5, l: [.29, .2, .16], r: [.109, .102, .09] }, { k: [-.305, .6, -.01], a: 17, a0: 12, l: [.22, .15, .14], r: [.098, .092, .08] }];
-/* Two builds of the hand. "open" is the studio's, for open poses. "call" is for the call-me pose: its thumb runs
-   along the edge of the palm and stands up beside the index knuckle, the palm tapers to the wrist, and the little
-   finger is thicker. Swinging the open hand's thumb that far would stretch the skin beside it into a flat sheet,
-   so "call" needs `to` and `ti` at 0.
+/* Two builds of the hand. "open" is the studio's, for open poses. "call" is for the call-me pose alone: its thumb
+   stands up beside the index knuckle, its little finger is thicker, and the forearm is part of the same surface, so
+   the wrist has no seam. Swinging the open hand's thumb that far would stretch the skin beside it into a flat sheet,
+   so "call" needs `to` and `ti` at 0. If callMe's arm moves, `arm.to` has to point at the elbow again.
    web: how softly the thumb blends into the palm; palm: where its parts start, and how wide. */
 const HANDS = {
   open: { thumb: [[.22, .17, .05], [.45, .4, .09], [.59, .57, .11], [.68, .72, .115]], tr: [.159, .138, .129, .112], web: .09, little: [.098, .098, .092, .08],
     palm: { wrist: .19, back: [.1, .18], ball: [.12, .19], heel: [.15, .16] } },
-  call: { thumb: [[.02, .2, .03], [.36, .45, .07], [.58, .56, .09], [.74, .66, .08]], tr: [.16, .17, .15, .14], web: .12, little: [.108, .108, .104, .096],
-    palm: { wrist: .2, back: [.2, .16], ball: [.2, .16], heel: [.2, .15] } }
+  call: { thumb: [[.1, .32, .03], [.38, .5, .07], [.57, .59, .08], [.76, .62, .06]], tr: [.17, .16, .142, .13], web: .12, little: [.108, .108, .104, .096],
+    palm: { wrist: .17, back: [.28, .16], ball: [.34, .17], heel: [.28, .16] }, arm: { to: [-.35, -.43, 1.23], r: [.25, .3] } }
 };
 let HAND = HANDS.open;
 const chains = [{ pts: HAND.thumb, r: HAND.tr }];
@@ -288,9 +288,12 @@ const useHand = name => { HAND = HANDS[name]; chains[0].pts = HAND.thumb; chains
 function palmD(x, y, z) { const { wrist, back, ball, heel } = HAND.palm, zz = z * 1.12; let d = cap(x, y, zz, [0, .02, 0], [0, .2, 0], wrist, .225);
   for (let i = 0; i < 4; i++) d = smin(d, cap(x, y, zz, [F[i].k[0] * .55, back[0], 0], [F[i].k[0] * .97, F[i].k[1] - .05, 0], back[1], .135), .16);
   d = smin(d, cap(x, y, zz, [.1, ball[0], .06], [.29, .3, .1], ball[1], .155), .1); return smin(d, cap(x, y, zz, [-.13, heel[0], .05], [-.23, .42, .04], heel[1], .14), .08); }
+/* the forearm, when it is built in one piece with the hand: from the wrist to inside the sleeve */
+const armD = (x, y, z) => cap(x, y, z, [.02, .16, .16], HAND.arm.to, HAND.arm.r[0], HAND.arm.r[1]);
+const handBox = () => { const lo = [-.72, -.4, -.3], hi = [1.15, 1.6, .36]; if (HAND.arm) lo[2] = -.45, hi[2] = .5, HAND.arm.to.forEach((v, i) => { lo[i] = Math.min(lo[i], v - .4); hi[i] = Math.max(hi[i], v + .4); }); return [lo, hi]; };
 function* handGeo() {
-  const f = (x, y, z) => { const p = palmD(x, y, z); let d = p; if (y > .42 && x < .62) { let m = 9; for (let i = 1; i < 5; i++) m = Math.min(m, chainD(chains[i], x, y, z)); d = smin(d, m, .07); } return smin(d, chainD(chains[0], x, y, z), HAND.web); };
-  const g = yield* nets(f, [-.72, -.4, -.3], [1.15, 1.6, .36], .026), p = g.attributes.position, si = [], sw = [], WT = new Float32Array(p.count * 16);
+  const f = (x, y, z) => { const p = palmD(x, y, z); let d = p; if (y > .42 && x < .62) { let m = 9; for (let i = 1; i < 5; i++) m = Math.min(m, chainD(chains[i], x, y, z)); d = smin(d, m, .07); } d = smin(d, chainD(chains[0], x, y, z), HAND.web); return HAND.arm ? smin(d, armD(x, y, z), .3) : d; };
+  const g = yield* nets(f, ...handBox(), .026), p = g.attributes.position, si = [], sw = [], WT = new Float32Array(p.count * 16);
   const bend = (s, L, w) => sst(-w, w, s - L);
   for (let v = 0; v < p.count; v++) { if (v % 400 === 0) yield; const x = p.getX(v), y = p.getY(v), z = p.getZ(v); let b = 0, bd = 9;
     chains.forEach((c, i) => { const d = chainD(c, x, y, z); if (d < bd) { bd = d; b = i; } });
@@ -301,7 +304,7 @@ function* handGeo() {
   /* relax the weights over the surface, so joints bend without creasing */
   const ix = g.index.array; for (let it = 0; it < 5; it++, yield) { const A = new Float32Array(WT.length), C = new Float32Array(p.count); for (let i = 0; i < ix.length; i++) { const a = ix[i], b = ix[i % 3 === 2 ? i - 2 : i + 1]; for (let k = 0; k < 16; k++) { A[a * 16 + k] += WT[b * 16 + k]; A[b * 16 + k] += WT[a * 16 + k]; } C[a]++; C[b]++; } for (let v = 0; v < p.count; v++) for (let k = 0; k < 16; k++) WT[v * 16 + k] = .4 * WT[v * 16 + k] + .6 * A[v * 16 + k] / C[v]; }
   for (let v = 0; v < p.count; v++) { if (v % 800 === 0) yield; const l = []; for (let k = 0; k < 16; k++) l.push([WT[v * 16 + k], k]); l.sort((a, b) => b[0] - a[0]); const t = l[0][0] + l[1][0] + l[2][0] + l[3][0]; for (let k = 0; k < 4; k++) { si.push(l[k][1]); sw.push(l[k][0] / t); } }
-  g.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4)); return g;
+  g.userData.arm = !!HAND.arm; g.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4)); return g;
 }
 const matHand = std(COL.skin, .72, { skinning: true }); warm(matHand);
 function makeHand(geo) {
@@ -414,9 +417,9 @@ export function create(canvas, geo) {
     hair.visible = p.blown < .5;
     tongue.visible = p.to > .03; if (tongue.visible) { const y = p.my - p.mo * .35, f = P0(...dirOf(p.mx + p.tx, y)); tongue.position.set(p.mx + p.tx, y - .07 - .05 * p.to, f[2] + .02); tongue.scale.set(1.12, clamp(p.to, .1, 1.5), 1); tongue.rotation.set(-.32, 0, 0); }
     body.visible = p.bd > .02; body.position.y = .42 - (1 - p.bd) * 3; body.rotation.y = p.byaw * rad; body.scale.set(1 + br * .004, 1, 1 + br * .012);
-    ['L', 'R'].forEach(k => { const h = p[k], m = hands[k], s = k === 'L' ? -1 : 1; m.visible = h.on > .02; arms[k].g.visible = false; if (!m.visible && p.bd <= .02) return;
+    ['L', 'R'].forEach(k => { const h = p[k], m = hands[k], s = k === 'L' ? -1 : 1; m.visible = h.on > .02; arms[k].fo.mesh.visible = !(m.visible && geo.hand.userData.arm); arms[k].g.visible = false; if (!m.visible && p.bd <= .02) return;
       const bob = h.arm > .5 ? 0 : br * .012; m.position.set(-h.x, h.y + bob - (1 - h.on) * 1.5, h.z); m.rotation.set(h.rx * rad, h.ry * rad, h.rz * rad); m.scale.setScalar(h.s * mix(.6, 1, h.on)); m.pose_(h);
-      if (h.arm > .5 && p.bd > .02) { arms[k].g.visible = true; const S = V3(s * .86, -2.26 + lift(h.up || 0) + body.position.y, -.14).applyAxisAngle(V3(0, 1, 0), p.byaw * rad), Wr = V3(s * h.x, h.y - (1 - h.on) * 1.5, h.z - (h.tk || 0)), up = V3(0, 1, 0).applyEuler(m.rotation); if (s > 0) up.x *= -1; arms[k].set(S, Wr, s, h.el, up.multiplyScalar(-1), p.byaw * rad); }
+      if (h.arm > .5 && p.bd > .02) { arms[k].g.visible = true; const S = V3(s * .86, -2.26 + lift(h.up || 0) + body.position.y, -.14).applyAxisAngle(V3(0, 1, 0), p.byaw * rad), Wr = V3(s * h.x, h.y - (1 - h.on) * 1.5, h.z), up = V3(0, 1, 0).applyEuler(m.rotation); if (s > 0) up.x *= -1; arms[k].set(S, Wr, s, h.el, up.multiplyScalar(-1), p.byaw * rad); }
       else if (p.bd > .02) { arms[k].g.visible = true; const S = V3(s * .84, -2.26 + body.position.y, -.14).applyAxisAngle(V3(0, 1, 0), p.byaw * rad); arms[k].set(S, S.clone().add(V3(s * .42, -3.5, .15)), s, 0, V3(0, 1, 0), p.byaw * rad); } });
     live.forEach(o => o.visible = false); live = []; const n = {};
     p.props.forEach(q => { const i = n[q.k] = (n[q.k] || 0) + 1, key = q.k + i; let o = pool[key]; if (!o) { o = pool[key] = PROPS[q.k].b(); o.traverse(c => { c.castShadow = false; }); } const par = q.w ? world : head; if (o.parent !== par) par.add(o); o.visible = true; live.push(o); o.position.set(q.x, q.y, q.z); o.rotation.set((q.rx || 0) * rad, (q.ry || 0) * rad, (q.r || 0) * rad); o.scale.setScalar(Math.max(.001, q.s * (q.a === undefined ? 1 : q.a))); if (o.userData.spin) o.userData.spin.rotation.y = -t * .9; });

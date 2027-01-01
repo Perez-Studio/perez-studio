@@ -78,7 +78,7 @@ export const about = {
   story: {
     heading: "How I got here",
     body: [
-      "I studied graphic design, then computer science. I founded an ed\u2011tech startup, ran projects at an agency, and managed operations before moving into engineering. Each one taught me something the others couldn’t.",
+      "I studied graphic design, then computer science. I founded an ed-tech startup, ran projects at an agency, and managed operations before moving into engineering. Each one taught me something the others couldn’t.",
       "At Movement\u00a0Labs, I’ve worked on outreach and fundraising tools for campaigns and grassroots groups, including systems that handled millions of messages in the days before an election.",
       "On my own time, I make Mac apps. I’m also building Civics\u00a0Lab, a set of tools for campaigns and civic organizations.",
     ],

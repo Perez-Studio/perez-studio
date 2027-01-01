@@ -1,5 +1,6 @@
 import type { Project } from "~/content/projects";
 import { Icon } from "./Icon";
+import { Photo } from "./Photo";
 
 // What the project shows for itself: results, features or pictures.
 export function ProjectEvidence({ project }: { project: Project }) {
@@ -26,14 +27,7 @@ export function ProjectEvidence({ project }: { project: Project }) {
           className="group tablet:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] tablet:even:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] grid items-center gap-[clamp(1.25rem,4vw,4rem)]"
         >
           <div className="shot tablet:group-even:order-2">
-            <img
-              src={feature.image.src}
-              width={feature.image.width}
-              height={feature.image.height}
-              alt={feature.image.alt}
-              loading="lazy"
-              className="w-full"
-            />
+            <Photo image={feature.image} alt={feature.image.alt} size="feature" />
           </div>
           <div className="grid gap-2.5">
             <Icon name={feature.icon} size={32} />
@@ -49,14 +43,7 @@ export function ProjectEvidence({ project }: { project: Project }) {
         <ul className="tablet:grid-cols-3 tablet:gap-[clamp(1.5rem,3vw,2.5rem)] grid grid-cols-2 gap-3.5">
           {gallery.map((image) => (
             <li key={image.src} className="bg-surface overflow-hidden rounded-[18px]">
-              <img
-                src={image.src}
-                width={image.width}
-                height={image.height}
-                alt={image.alt}
-                loading="lazy"
-                className="w-full"
-              />
+              <Photo image={image} alt={image.alt} size="tile" />
             </li>
           ))}
         </ul>

@@ -7,13 +7,12 @@ import { StoryRow } from "~/components/StoryRow";
 import { home } from "~/content/home";
 import { projects } from "~/content/projects";
 import { site } from "~/content/site";
+import { pageMeta } from "~/lib/seo";
 import { buttonPrimary, buttonQuiet, buttonRaised, lead } from "~/styles/classes";
 import type { Route } from "./+types/home";
 
-export const meta: Route.MetaFunction = () => [
-  { title: `${site.name}. ${site.tagline}` },
-  { name: "description", content: site.description },
-];
+export const meta: Route.MetaFunction = ({ matches }) =>
+  pageMeta({ path: "/", description: site.description, matches });
 
 export default function Home() {
   const { halves } = home;
@@ -60,8 +59,8 @@ export default function Home() {
         <div className="stack">
           {projects
             .filter((project) => project.featured)
-            .map((project) => (
-              <ProjectCard key={project.slug} project={project} />
+            .map((project, index) => (
+              <ProjectCard key={project.slug} project={project} size="page" first={index === 0} />
             ))}
         </div>
         <div className="grid justify-items-center pt-[clamp(2rem,5vw,3.5rem)]">

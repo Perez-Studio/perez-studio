@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Band } from "~/components/Band";
 import { Icon } from "~/components/Icon";
 import { NextProject } from "~/components/NextProject";
+import { Photo } from "~/components/Photo";
 import { ProjectEvidence } from "~/components/ProjectEvidence";
 import { ProjectFacts } from "~/components/ProjectFacts";
 import { StoryList } from "~/components/StoryList";
@@ -15,10 +16,16 @@ export function loader({ params }: Route.LoaderArgs) {
   return null;
 }
 
-export const meta: Route.MetaFunction = ({ params }) => {
+export const meta: Route.MetaFunction = ({ params, matches }) => {
   const project = findProject(params.slug);
   return project
-    ? pageMeta({ title: project.name, description: `${project.line} ${project.tag}.` })
+    ? pageMeta({
+        path: `/projects/${project.slug}`,
+        title: project.name,
+        description: `${project.line} ${project.tag}.`,
+        share: project.slug,
+        matches,
+      })
     : [];
 };
 
@@ -49,13 +56,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
       content: (
         <div className="stack">
           <div className={`shot ${project.coverClass}`}>
-            <img
-              src={cover.src}
-              width={cover.width}
-              height={cover.height}
-              alt={cover.alt}
-              className="w-full"
-            />
+            <Photo image={cover} alt={cover.alt} size="page" first />
           </div>
           <ProjectFacts project={project} />
         </div>

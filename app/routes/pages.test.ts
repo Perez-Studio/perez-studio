@@ -5,6 +5,7 @@ import { contact } from "../content/contact";
 import { ideaBox } from "../content/home";
 import { projects } from "../content/projects";
 import { toolkit } from "../content/tools";
+import { PAGES } from "../lib/seo";
 
 const toHtml = (text: string) => text.replaceAll("&", "&amp;");
 const send = (idea: string) =>
@@ -61,6 +62,18 @@ it("ends every page except Contact with the idea box", async () => {
   expect(await html("/contact")).not.toContain(ideaBox.help);
 });
 
+it("offers photos in several sizes, and every size exists", async () => {
+  for (const path of ["/", "/projects", "/projects/hispanic-heritage-month", "/about"]) {
+    const sets = [...(await html(path)).matchAll(/ srcSet="([^"]+)"/gi)];
+    expect(sets.length).toBeGreaterThan(1);
+    for (const [, set] of sets) {
+      const files = (set ?? "").split(", ").map((item) => item.split(" ")[0] ?? "");
+      expect(files.length).toBeGreaterThan(1);
+      for (const file of files) expect((await get(file)).status).toBe(200);
+    }
+  }
+});
+
 it("only uses images that exist", async () => {
   for (const path of ["/", "/about", "/projects"]) {
     const sources = [...(await html(path)).matchAll(/<img[^>]* src="([^"]+)"/g)];
@@ -88,4 +101,22 @@ describe("the idea box behind an HTTPS proxy", () => {
   it("refuses forms on other sites", async () => {
     expect((await post("https://elsewhere.test")).status).toBe(400);
   });
+});
+
+// One character outside the main font file makes browsers fetch another whole file.
+it("only uses characters from the main font file", async () => {
+  const css = await Bun.file(require.resolve("@fontsource-variable/inter/opsz.css")).text();
+  const face = css.split("@font-face").find((rule) => rule.includes("inter-latin-opsz-normal"));
+  const ranges = [...(face ?? "").matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/gi)].map(
+    ([, from = "", to = from]) => [Number.parseInt(from, 16), Number.parseInt(to, 16)] as const,
+  );
+  expect(ranges.length).toBeGreaterThan(5);
+  for (const path of PAGES) {
+    const text = (await html(path)).replace(/<script[\s\S]*?<\/script>|<[^>]+>/g, "");
+    const missing = [...new Set(text)].filter((character) => {
+      const code = character.codePointAt(0) ?? 0;
+      return !ranges.some(([from, to]) => code >= from && code <= to);
+    });
+    expect({ path, missing }).toEqual({ path, missing: [] });
+  }
 });

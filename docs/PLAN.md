@@ -1,6 +1,6 @@
 # Build plan: kevinperezut.me on Bun + React Router
 
-Updated December 29, 2026. Phases 1 to 3 are in review.
+Updated December 29, 2026. Phases 1 to 4 are in review.
 
 **Goal:** rebuild the site to match the [mockup](https://claude.ai/artifact/CBQpXizdBG9PhrxA6JDicW) in `Perez-Studio/perez-studio`, replacing SvelteKit with Bun + React Router.
 
@@ -13,25 +13,25 @@ Updated December 29, 2026. Phases 1 to 3 are in review.
 | Git remote      | Already `Perez-Studio/perez-studio`, and its `main` matches local `main`. Nothing to change |
 | Repo visibility | **Public**. Private project names and Memoji images stay out of it                          |
 | Live site       | `kevinperezut.me`, SvelteKit, behind Cloudflare                                             |
-| Images          | 325 MB in `static/`. The mockup needs about 2 MB                                            |
+| Images          | 325 MB in `static/` on `main`. This stack replaces them with 3 MB of masters                |
 
 ## Setup
 
 ### The stack
 
-| Part            | Setup                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------ |
-| Runtime         | Bun 1.4.2 or later for everything. No npm, npx, yarn or pnpm. Only `bun.lock` is committed |
-| Framework       | React Router 8 in framework mode, routes listed in `app/routes.ts`                         |
-| Rendering       | Every page renders on the server (`ssr: true`). No `clientLoader`, no client-only pages    |
-| Server          | `server.ts` on Bun: static files, caching, security headers                                |
-| UI              | React 19.3, TypeScript 7 in strict mode, `~/*` pointing at `app/`                          |
-| Layout styling  | Tailwind 4 utilities for layout, spacing and type. Tailwind's default palette is off       |
-| Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                |
-| Copy            | Typed files in `app/content/`. Components hold no text of their own                        |
-| Lint and format | Biome                                                                                      |
-| Hosting         | Coolify, with a `/healthz` check                                                           |
-| Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `brand:images`             |
+| Part            | Setup                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| Runtime         | Bun 1.4.2 or later for everything. No npm, npx, yarn or pnpm. Only `bun.lock` is committed              |
+| Framework       | React Router 8 in framework mode, routes listed in `app/routes.ts`                                      |
+| Rendering       | Every page renders on the server (`ssr: true`). No `clientLoader`, no client-only pages                 |
+| Server          | `server.ts` on Bun: static files, caching, security headers                                             |
+| UI              | React 19.3, TypeScript 7 in strict mode, `~/*` pointing at `app/`                                       |
+| Layout styling  | Tailwind 4 utilities for layout, spacing and type. Tailwind's default palette is off                    |
+| Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                             |
+| Copy            | Typed files in `app/content/`. Components hold no text of their own                                     |
+| Lint and format | Biome                                                                                                   |
+| Hosting         | Coolify, with a `/healthz` check                                                                        |
+| Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `images`, `images:share`, `toolkit:css` |
 
 ### Choices for this site
 
@@ -120,7 +120,7 @@ docs/PLAN.md            this plan, kept up to date
 
 ## Phases
 
-Done so far: 1, 2 and 3. Next: 4.
+Done so far: 1 to 4. Next: 5.
 
 The whole refactor is a stack of pull requests, one per phase, each built on the one before:
 
@@ -168,10 +168,11 @@ The pages leave out three things from the mockup until the real ones exist: the 
 
 ### 4. Images, search and sharing
 
-- Export only the images the site uses, as AVIF or WebP in the sizes needed, with width and height set.
-- Titles, descriptions, canonical links and share images. Add `sitemap.xml`, which the live site is missing.
+- One master per picture in `images/`. `bun run images` writes the WebP sizes and `app/content/images.ts`. The old originals in `static/` are gone from the site, but stay in the Git history.
+- Titles, descriptions, canonical links, `robots.txt` and `sitemap.xml`. `bun run images:share` draws the share images and app icons.
+- The server compresses pages, scripts and styles.
 - Remove Vercel Analytics, since the site no longer runs there.
-- Target: main content visible in under 2 seconds on a mid-range phone, with no layout shift.
+- Target: main content visible in under 2 seconds on a mid-range phone, with no visible layout shift. Measured on a simulated slow phone: 0.9 to 1.7 seconds, with a layout shift of 0.02 or less.
 
 ### 5. Launch
 
@@ -179,8 +180,9 @@ The pages leave out three things from the mockup until the real ones exist: the 
 2. Deploy to a Coolify preview address and review it on a real phone and Mac.
 3. Tag the last SvelteKit commit `sveltekit-final`.
 4. Merge the stack into `main`, deploy, and point the domain at it if the host has changed.
-5. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
-6. Update the homepage link on GitHub, which still points to a dead Vercel address.
+5. Submit `sitemap.xml` in Google Search Console.
+6. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
+7. Update the homepage link on GitHub, which still points to a dead Vercel address.
 
 **To roll back:** redeploy `sveltekit-final`. There is no database, so nothing else needs undoing.
 

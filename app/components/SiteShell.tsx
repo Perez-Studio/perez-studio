@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { useRouteLoaderData } from "react-router";
+import { type ReactNode, useEffect, useRef } from "react";
+import { useLocation, useRouteLoaderData } from "react-router";
 import { site } from "~/content/site";
 import type { loader } from "~/root";
 import { SiteFooter } from "./SiteFooter";
@@ -8,6 +8,17 @@ import { SiteHeader } from "./SiteHeader";
 // Header, main and footer, for every page including the error page.
 export function SiteShell({ children }: { children: ReactNode }) {
   const mode = useRouteLoaderData<typeof loader>("root")?.mode ?? "auto";
+  const { pathname, hash } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const shownPath = useRef(pathname);
+
+  // After a page change, keyboards and screen readers start at the new page.
+  useEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    if (!hash) main.current?.focus({ preventScroll: true });
+  }, [pathname, hash]);
+
   return (
     <>
       <a
@@ -17,7 +28,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {site.skipLink}
       </a>
       <SiteHeader />
-      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+      <main ref={main} id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
       <SiteFooter mode={mode} />

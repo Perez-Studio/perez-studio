@@ -2,11 +2,20 @@ import { afterAll, beforeAll, describe, expect, it } from "bun:test";
 import type axeCore from "axe-core";
 import { JSDOM } from "jsdom";
 import { html } from "../../test/site";
+import { projects } from "../content/projects";
 import { site } from "../content/site";
 
 // Checks the HTML the server sends. Contrast needs real layout, so
 // app/styles/tokens.test.ts covers that.
-const pages = ["/", "/nope"];
+const pages = [
+  "/",
+  "/projects",
+  "/projects?kind=apps",
+  ...projects.map((project) => `/projects/${project.slug}`),
+  "/about",
+  "/contact",
+  "/nope",
+];
 
 // axe expects to run inside a page, so one jsdom window stands in for it.
 const names = ["window", "document", "Node", "Element", "HTMLElement", "NodeList", "navigator"];

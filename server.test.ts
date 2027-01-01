@@ -70,6 +70,7 @@ describe("static files", () => {
     writeFileSync(join(clientDir, "mark.svg"), "<svg></svg>");
     writeFileSync(join(base, "outside.txt"), "outside");
     fetch = createFetchHandler({
+      siteUrl: "https://site.test",
       handleDocument: async () => new Response("from the router"),
       clientDir,
       production: false,

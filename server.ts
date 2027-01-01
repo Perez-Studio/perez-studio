@@ -11,6 +11,7 @@ export type FetchHandlerOptions = {
   handleDocument: HandleDocument;
   clientDir: string;
   production: boolean;
+  siteUrl: string;
 };
 
 const HASHED_ASSET_CACHE = "public, max-age=31536000, immutable";
@@ -42,7 +43,13 @@ async function serveStatic(pathname: string, clientDir: string): Promise<Respons
   return new Response(file, { headers: { "Cache-Control": cacheControl } });
 }
 
-export function createFetchHandler({ handleDocument, clientDir, production }: FetchHandlerOptions) {
+export function createFetchHandler({
+  handleDocument,
+  clientDir,
+  production,
+  siteUrl,
+}: FetchHandlerOptions) {
+  const { origin } = new URL(siteUrl);
   return async function fetch(request: Request): Promise<Response> {
     const nonce = createNonce();
     const url = new URL(request.url);
@@ -58,7 +65,10 @@ export function createFetchHandler({ handleDocument, clientDir, production }: Fe
     if (!response) {
       const context = new RouterContextProvider();
       context.set(nonceContext, nonce);
-      response = await handleDocument(request, context);
+      // The proxy in front handles HTTPS, so requests arrive as http://. React
+      // Router compares a form's origin with this address and refuses a mismatch.
+      const publicRequest = new Request(origin + url.pathname + url.search, request);
+      response = await handleDocument(publicRequest, context);
     }
 
     // Responses from React Router can have immutable headers, so copy them
@@ -77,12 +87,13 @@ export function createFetchHandler({ handleDocument, clientDir, production }: Fe
 }
 
 // The production build in build/, as one request handler. Tests use it too.
-export async function loadSite(production: boolean) {
+export async function loadSite({ production, siteUrl }: { production: boolean; siteUrl: string }) {
   const build = (await import(resolve(import.meta.dir, "build/server/index.js"))) as ServerBuild;
   return createFetchHandler({
     handleDocument: createRequestHandler(build, production ? "production" : "test"),
     clientDir: resolve(import.meta.dir, "build/client"),
     production,
+    siteUrl,
   });
 }
 
@@ -90,7 +101,10 @@ if (import.meta.main) {
   const env = getEnv();
   const server = Bun.serve({
     port: env.PORT,
-    fetch: await loadSite(env.NODE_ENV === "production"),
+    fetch: await loadSite({
+      production: env.NODE_ENV === "production",
+      siteUrl: env.SITE_URL,
+    }),
   });
   console.log(`Listening on ${server.url}`);
 

@@ -3,6 +3,8 @@
 @import "@fontsource-variable/inter/opsz.css";
 @import "./tokens.css";
 @import "./base.css";
+@import "./art.css";
+@import "./toolkit.css";
 
 @source not "../**/*.test.ts";
 @source not "../**/*.test.tsx";
@@ -42,6 +44,8 @@
   --shadow-tile: var(--lift-tile);
   --shadow-app: var(--lift-app);
 
+  --shadow-field: 0 2px 0 var(--panel-text);
+
   --font-sans: "Inter Variable", system-ui, sans-serif;
 
   --text-lead: clamp(1.1875rem, 1.9vw, 1.4375rem);
@@ -55,6 +59,7 @@
 
 @theme {
   --animate-blink: blink 0.9s steps(1) 2;
+  --animate-rest: rest 1s steps(1) 4;
   --animate-beat: beat 0.8s 2;
 
   @keyframes blink {
@@ -62,6 +67,11 @@
     100% {
       opacity: 0.45;
     }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes rest {
     50% {
       opacity: 0;
     }

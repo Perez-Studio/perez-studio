@@ -1,0 +1,15 @@
+export const contact = {
+  title: "Say hello.",
+  lead: "A role, a project, or a question about one of my apps. I\u00a0read everything myself.",
+  pageTitle: "Contact",
+  description: "Email Kevin Perez about a role, a project or one of the apps.",
+  emailLabel: "Email",
+  email: "hello@kevinperezut.me",
+  emailStart: (idea: string) => `Hi Kevin, I’m building ${idea}. `,
+  note: (idea: string) => `Choose the address, and your email starts with “I’m building ${idea}.”`,
+  copy: "Copy Email",
+  copied: "Copied",
+  copiedStatus: "Email address copied",
+  selected: "Selected, Ready to Copy",
+  selectedStatus: "Email address selected. Copy it from here.",
+};

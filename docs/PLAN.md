@@ -1,6 +1,6 @@
 # Build plan: kevinperezut.me on Bun + React Router
 
-Updated December 29, 2026. Phases 1 and 2 are in review.
+Updated December 29, 2026. Phases 1 to 3 are in review.
 
 **Goal:** rebuild the site to match the [mockup](https://claude.ai/artifact/CBQpXizdBG9PhrxA6JDicW) in `Perez-Studio/perez-studio`, replacing SvelteKit with Bun + React Router.
 
@@ -120,7 +120,7 @@ docs/PLAN.md            this plan, kept up to date
 
 ## Phases
 
-Done so far: 1 and 2. Next: 3.
+Done so far: 1, 2 and 3. Next: 4.
 
 The whole refactor is a stack of pull requests, one per phase, each built on the one before:
 
@@ -158,11 +158,13 @@ Parts that need more than a straight copy:
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Toolkit grid               | A small script picks the best column count for each width and writes it as CSS container queries. A test fails if the file is out of date. No layout jump, and new tools rebalance the grid |
 | Inline styles              | The security policy blocks them, so anything the mockup sets with `style` becomes a class                                                                                                   |
-| "I'm building ___" box     | Pass the visitor's words to Contact in navigation state, not the URL, then into the email link                                                                                              |
-| Page transitions           | React's `<ViewTransition>`, so a project's image grows into its page. Check that it works with the security policy. The Back button may not animate, which is a known React limit           |
+| "I'm building ___" box     | A form that posts to Contact, which puts the words in the email link. They stay out of the URL, nothing is stored, and it works without JavaScript                                          |
+| Page transitions           | React Router's `viewTransition` links, with each project cover named in CSS, so it grows into its page. Works with the security policy                                                      |
 | Project filters            | Keep the choice in the URL (`/projects?kind=apps`), so it can be linked and works without JavaScript                                                                                        |
 | Copy email                 | Fall back to selecting the address when the browser refuses                                                                                                                                 |
 | Logo and typing animations | Off when the visitor prefers reduced motion                                                                                                                                                 |
+
+The pages leave out three things from the mockup until the real ones exist: the character, the portrait frame, and the "Kevin to add" boxes. The questions from those boxes are under "What I need from you".
 
 ### 4. Images, search and sharing
 
@@ -173,7 +175,7 @@ Parts that need more than a straight copy:
 
 ### 5. Launch
 
-1. Fill or remove every "Kevin to add" box, and replace all stand-in images. A test fails if any are left.
+1. Add the missing answers, character and portrait, or decide to launch without them. Replace the stand-in images.
 2. Deploy to a Coolify preview address and review it on a real phone and Mac.
 3. Tag the last SvelteKit commit `sveltekit-final`.
 4. Merge the stack into `main`, deploy, and point the domain at it if the host has changed.
@@ -207,16 +209,23 @@ Parts that need more than a straight copy:
 
 ### Before launch
 
-| Needed                                                      | Why                                                                    |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Is Coolify the right host?                                  | The plan assumes so                                                    |
-| Your own character art                                      | Apple's Memoji terms appear to cover personal, non-commercial use only |
-| A portrait photo                                            | About has an empty frame                                               |
-| Fresh Admiral screenshots                                   | The current ones show an old name                                      |
-| Final SwiftFlow icon                                        | It looks a lot like Apple's Swift logo                                 |
-| Proper Contest Every Race and Hispanic Heritage Month icons | The current ones are cropped from artwork                              |
-| Answers to the four "Kevin to add" boxes                    | Or they come out, and the text still works                             |
-| OK to drop the four old blog posts                          | They would redirect to the home page                                   |
+| Needed                                                      | Why                                                                              |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Is Coolify the right host?                                  | The plan assumes so                                                              |
+| Your own character art                                      | Apple's Memoji terms appear to cover personal, non-commercial use only           |
+| A portrait photo                                            | About has a place for one beside Experience                                      |
+| Fresh Admiral screenshots                                   | The current ones show an old name                                                |
+| Final SwiftFlow icon                                        | It looks a lot like Apple's Swift logo                                           |
+| Proper Contest Every Race and Hispanic Heritage Month icons | The current ones are cropped from artwork                                        |
+| Answers to the four questions below                         | Each adds a line to a project's "One hard decision". The text works without them |
+| OK to drop the four old blog posts                          | They would redirect to the home page                                             |
+
+The four questions:
+
+1. **Admiral:** what did giving every chat its own process cost you? A bug, a rewrite, or something you cut to make it work.
+2. **Contest Every Race:** how did you make the case for Webflow, and who needed convincing?
+3. **SwiftFlow:** what got harder because it shows SwiftUI? Perhaps something beginners struggled with.
+4. **Hispanic Heritage Month:** what did you give up to make time for the badges?
 
 ### Optional
 

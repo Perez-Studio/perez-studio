@@ -1,0 +1,43 @@
+/* Written by `bun run toolkit:css`. Run it again after changing the tools. */
+@container toolkit (min-width: 240px) {
+  .toolkit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 0.9375rem;
+  }
+}
+@container toolkit (min-width: 272px) {
+  .toolkit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 0.8125rem;
+  }
+}
+@container toolkit (min-width: 332px) {
+  .toolkit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 0.9375rem;
+  }
+}
+@container toolkit (min-width: 456px) {
+  .toolkit {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    font-size: 0.8125rem;
+  }
+}
+@container toolkit (min-width: 556px) {
+  .toolkit {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    font-size: 0.9375rem;
+  }
+}
+@container toolkit (min-width: 640px) {
+  .toolkit {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    font-size: 0.8125rem;
+  }
+}
+@container toolkit (min-width: 780px) {
+  .toolkit {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    font-size: 0.9375rem;
+  }
+}

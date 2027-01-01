@@ -24,6 +24,7 @@ bun run typecheck
 bun run lint
 bun run format
 bun run test       # builds first; the tests need a fresh build
+bun run toolkit:css  # after adding or removing a tool in app/content/tools.ts
 ```
 
 ## Structure
@@ -36,8 +37,10 @@ app/
   routes/             one file per page
   content/            all copy, as typed objects
   components/         shared parts: header, footer, bands, icons
+  images/             images the pages import, listed in content/images.ts
   lib/                shared helpers
   styles/             tokens.css (every color), Tailwind entry, base styles, shared class lists
+scripts/              writes styles/toolkit.css
 server/               settings, redirects, security headers
 server.ts             production server on Bun
 test/                 shared test helpers

@@ -35,8 +35,9 @@ app/
   routes.ts           every route
   routes/             one file per page
   content/            all copy, as typed objects
+  components/         shared parts: header, footer, bands, icons
   lib/                shared helpers
-  styles/             Tailwind entry and base styles
+  styles/             tokens.css (every color), Tailwind entry, base styles, shared class lists
 server/               settings, redirects, security headers
 server.ts             production server on Bun
 test/                 shared test helpers
@@ -51,6 +52,14 @@ static/               image originals from the old site; not served
 - Read settings only through `server/env.ts`, and never put anything private in loader data.
 - The security policy blocks inline styles and scripts. Never use the `style` prop.
 - Old addresses redirect from `server/redirects.ts`. The dev server doesn't run them; the tests do.
+
+### Colors and modes
+
+- Every color lives in `app/styles/tokens.css`, named by its job and written as `light-dark(light, dark)`. Tests fail on a color value anywhere else.
+- Use tokens through Tailwind names: `bg-surface`, `text-quiet`, `border-line`. Never write `dark:` classes; the tokens already change with the mode.
+- A new pairing of text and background gets a case in `app/styles/tokens.test.ts`.
+- The footer switch sets `data-mode` on `<html>` and saves a cookie through `POST /mode`. The server reads it, so pages arrive in the right mode.
+- There is no class merging, so never set one property twice.
 
 ### Code
 

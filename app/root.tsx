@@ -7,17 +7,47 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useRouteLoaderData,
 } from "react-router";
+import { Band } from "./components/Band";
+import { SiteShell } from "./components/SiteShell";
 import { site } from "./content/site";
+import { readMode, THEME_COLOR } from "./lib/mode";
+import { buttonPrimary, lead } from "./styles/classes";
 import "./styles/app.css";
 import type { Route } from "./+types/root";
 
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+];
+
+export function loader({ request }: Route.LoaderArgs) {
+  return { mode: readMode(request.headers.get("Cookie")) };
+}
+
 export function Layout({ children }: { children: ReactNode }) {
+  const mode = useRouteLoaderData<typeof loader>("root")?.mode ?? "auto";
   return (
-    <html lang="en">
+    <html lang="en" data-mode={mode === "auto" ? undefined : mode}>
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {mode === "auto" ? (
+          <>
+            <meta
+              name="theme-color"
+              media="(prefers-color-scheme: light)"
+              content={THEME_COLOR.light}
+            />
+            <meta
+              name="theme-color"
+              media="(prefers-color-scheme: dark)"
+              content={THEME_COLOR.dark}
+            />
+          </>
+        ) : (
+          <meta name="theme-color" content={THEME_COLOR[mode]} />
+        )}
         <Meta />
         <Links />
       </head>
@@ -38,11 +68,17 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   const title = notFound ? site.errors.notFoundTitle : site.errors.genericTitle;
   return (
-    <main>
+    <SiteShell>
       <title>{`${title} ${site.name}`}</title>
-      <h1>{title}</h1>
-      <p>{notFound ? site.errors.notFoundBody : site.errors.genericBody}</p>
-      <Link to="/">{site.errors.home}</Link>
-    </main>
+      <Band labelledBy="error-title">
+        <h1 id="error-title">{title}</h1>
+        <p className={`mt-4 mb-8 ${lead}`}>
+          {notFound ? site.errors.notFoundBody : site.errors.genericBody}
+        </p>
+        <Link to="/" className={buttonPrimary}>
+          {site.errors.home}
+        </Link>
+      </Band>
+    </SiteShell>
   );
 }

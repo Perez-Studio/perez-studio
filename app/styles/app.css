@@ -1,5 +1,85 @@
 /* Tailwind entry. Classes are only generated from files under app/. */
 @import "tailwindcss" source("..");
+@import "@fontsource-variable/inter/opsz.css";
+@import "./tokens.css";
+@import "./base.css";
 
 @source not "../**/*.test.ts";
 @source not "../**/*.test.tsx";
+
+/* Names Tailwind may use for the tokens in tokens.css. No values live here.
+   Tailwind's own palette, shadows, fonts and breakpoints are off. */
+@theme inline {
+  --color-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --breakpoint-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-selected: var(--selected);
+  --color-well: var(--well);
+  --color-text: var(--text);
+  --color-quiet: var(--text-quiet);
+  --color-line: var(--line);
+  --color-control: var(--control-line);
+  --color-focus: var(--focus);
+  --color-edge: var(--edge);
+  --color-heart: var(--heart);
+  --color-panel: var(--panel);
+  --color-panel-text: var(--panel-text);
+  --color-panel-quiet: var(--panel-quiet);
+  --color-panel-ghost: var(--panel-ghost);
+  --color-panel-line: var(--panel-line);
+  --color-panel-button: var(--panel-button-text);
+
+  --shadow-switch: var(--lift-switch);
+  --shadow-logo: var(--lift-logo);
+  --shadow-icon: var(--lift-icon);
+  --shadow-tile: var(--lift-tile);
+  --shadow-app: var(--lift-app);
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --text-lead: clamp(1.1875rem, 1.9vw, 1.4375rem);
+  --text-lead--line-height: 1.42;
+  --text-lead--letter-spacing: -0.012em;
+
+  /* Phone by default */
+  --breakpoint-tablet: 601px;
+  --breakpoint-desktop: 1025px;
+}
+
+@theme {
+  --animate-blink: blink 0.9s steps(1) 2;
+  --animate-beat: beat 0.8s 2;
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes beat {
+    0%,
+    60%,
+    100% {
+      transform: none;
+    }
+    20% {
+      transform: scale(1.25);
+    }
+    40% {
+      transform: scale(1.05);
+    }
+    50% {
+      transform: scale(1.18);
+    }
+  }
+}

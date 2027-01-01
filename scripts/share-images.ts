@@ -1,22 +1,17 @@
 // Draws the pictures that show when someone shares a link, plus the app icons,
 // by taking screenshots with Chrome. Run `bun run images:share` after changing
 // a project's name, line or cover. Set CHROME if Chrome isn't found.
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { projects } from "../app/content/projects";
 import { site } from "../app/content/site";
+import { findChrome } from "./chrome";
 
 const root = join(import.meta.dir, "..");
 const temporary = mkdtempSync(join(tmpdir(), "share-"));
-const chrome = [
-  process.env.CHROME,
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "/usr/bin/google-chrome",
-  "/usr/bin/chromium",
-].find((path) => path && existsSync(path));
-if (!chrome) throw new Error("Chrome wasn't found. Set CHROME to its path and try again.");
+const chrome = findChrome();
 
 const file = (path: string) => pathToFileURL(join(root, path)).href;
 const inter = file("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");

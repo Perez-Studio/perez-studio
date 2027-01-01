@@ -71,6 +71,7 @@ const values: { icon: IconName; name: string; detail: string }[] = [
 
 export const about = {
   title: "Hi, I’m Kevin.",
+  character: "Cartoon Kevin looking over the top of a laptop",
   lead: "I’m a design engineer in Milwaukee. I like taking a thing from first sketch to finished product.",
   pageTitle: "About",
   description:

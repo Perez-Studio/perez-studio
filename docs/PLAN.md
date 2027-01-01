@@ -1,6 +1,6 @@
 # Build plan: kevinperezut.me on Bun + React Router
 
-Updated December 29, 2026. Phases 1 to 4 are in review.
+Updated December 31, 2026. Phases 1 to 4 are in review. The launch setup is ready.
 
 **Goal:** rebuild the site to match the [mockup](https://claude.ai/artifact/CBQpXizdBG9PhrxA6JDicW) in `Perez-Studio/perez-studio`, replacing SvelteKit with Bun + React Router.
 
@@ -19,19 +19,19 @@ Updated December 29, 2026. Phases 1 to 4 are in review.
 
 ### The stack
 
-| Part            | Setup                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------- |
-| Runtime         | Bun 1.4.2 or later for everything. No npm, npx, yarn or pnpm. Only `bun.lock` is committed              |
-| Framework       | React Router 8 in framework mode, routes listed in `app/routes.ts`                                      |
-| Rendering       | Every page renders on the server (`ssr: true`). No `clientLoader`, no client-only pages                 |
-| Server          | `server.ts` on Bun: static files, caching, security headers                                             |
-| UI              | React 19.3, TypeScript 7 in strict mode, `~/*` pointing at `app/`                                       |
-| Layout styling  | Tailwind 4 utilities for layout, spacing and type. Tailwind's default palette is off                    |
-| Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                             |
-| Copy            | Typed files in `app/content/`. Components hold no text of their own                                     |
-| Lint and format | Biome                                                                                                   |
-| Hosting         | Coolify, with a `/healthz` check                                                                        |
-| Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `images`, `images:share`, `toolkit:css` |
+| Part            | Setup                                                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Runtime         | Bun 1.4.2 or later for everything. No npm, npx, yarn or pnpm. Only `bun.lock` is committed                                  |
+| Framework       | React Router 8 in framework mode, routes listed in `app/routes.ts`                                                          |
+| Rendering       | Every page renders on the server (`ssr: true`). No `clientLoader`, no client-only pages                                     |
+| Server          | `server.ts` on Bun: static files, caching, security headers                                                                 |
+| UI              | React 19.3, TypeScript 7 in strict mode, `~/*` pointing at `app/`                                                           |
+| Layout styling  | Tailwind 4 utilities for layout, spacing and type. Tailwind's default palette is off                                        |
+| Breakpoints     | Phone first, `tablet:` from 601 px, `desktop:` from 1025 px                                                                 |
+| Copy            | Typed files in `app/content/`. Components hold no text of their own                                                         |
+| Lint and format | Biome                                                                                                                       |
+| Hosting         | Coolify, from GitHub through its GitHub App. No Dockerfile. Settings are under Launch                                       |
+| Scripts         | `dev`, `build`, `start`, `typecheck`, `lint`, `format`, `test`, `images`, `images:character`, `images:share`, `toolkit:css` |
 
 ### Choices for this site
 
@@ -106,21 +106,21 @@ docs/PLAN.md            this plan, kept up to date
 
 ### Pages and redirects
 
-| New page                            | Old addresses that redirect to it (301)               |
-| ----------------------------------- | ----------------------------------------------------- |
-| `/`                                 | `/sales`                                              |
-| `/projects`                         |                                                       |
-| `/projects/admiral`                 | `/projects/admiral-ai`                                |
-| `/projects/contest-every-race`      | `/projects/cer-website`                               |
-| `/projects/swiftflow`               | Unchanged                                             |
-| `/projects/hispanic-heritage-month` | Unchanged                                             |
-| `/about`                            | `/tools` and every `/tools/…` page                    |
-| `/contact`                          | Unchanged                                             |
-| `/`                                 | `/blog` and its four posts (to confirm before launch) |
+| New page                            | Old addresses that redirect to it (301) |
+| ----------------------------------- | --------------------------------------- |
+| `/`                                 | `/sales`                                |
+| `/projects`                         |                                         |
+| `/projects/admiral`                 | `/projects/admiral-ai`                  |
+| `/projects/contest-every-race`      | `/projects/cer-website`                 |
+| `/projects/swiftflow`               | Unchanged                               |
+| `/projects/hispanic-heritage-month` | Unchanged                               |
+| `/about`                            | `/tools` and every `/tools/…` page      |
+| `/contact`                          | Unchanged                               |
+| `/`                                 | `/blog` and its four posts              |
 
 ## Phases
 
-Done so far: 1 to 4. Next: 5.
+Done so far: 1 to 4, and the setup for 5. Next: review the site locally, then launch.
 
 The whole refactor is a stack of pull requests, one per phase, each built on the one before:
 
@@ -162,9 +162,19 @@ Parts that need more than a straight copy:
 | Page transitions           | React Router's `viewTransition` links, with each project cover named in CSS, so it grows into its page. Works with the security policy                                                      |
 | Project filters            | Keep the choice in the URL (`/projects?kind=apps`), so it can be linked and works without JavaScript                                                                                        |
 | Copy email                 | Fall back to selecting the address when the browser refuses                                                                                                                                 |
+| Character                  | A still picture in the server's HTML on Home, About and Contact. On Home, a live 3D version takes over once the page is quiet, and waves. See Character below                               |
 | Logo and typing animations | Off when the visitor prefers reduced motion                                                                                                                                                 |
 
-The pages leave out three things from the mockup until the real ones exist: the character, the portrait frame, and the "Kevin to add" boxes. The questions from those boxes are under "What I need from you".
+The pages leave out two things from the mockup until the real ones exist: the portrait frame and the "Kevin to add" boxes. The questions from those boxes are under "What I need from you".
+
+**Character**
+
+- He comes from Face Studio, and is drawn in code with three.js. `app/character/rig.js` is the studio's code, trimmed to what the site shows. It uses three.js 0.128, the version it was made for; later versions change its colors and shaders.
+- Home shows him twice: peeking over the top section's bottom edge, and as a still on the "More about me" card.
+- `bun run images:character` draws the stills with that same code, so the still and the live version line up. It needs Chrome.
+- The 3D code is one file of about 146 KB compressed. It loads only on Home, after the page, and never when the visitor prefers reduced motion. Without a graphics chip, the still stays.
+- He waves for 3.8 seconds when he comes into view or the pointer reaches him, then nothing runs.
+- The security policy needed no change.
 
 ### 4. Images, search and sharing
 
@@ -176,15 +186,35 @@ The pages leave out three things from the mockup until the real ones exist: the 
 
 ### 5. Launch
 
-1. Add the missing answers, character and portrait, or decide to launch without them. Replace the stand-in images.
-2. Deploy to a Coolify preview address and review it on a real phone and Mac.
-3. Tag the last SvelteKit commit `sveltekit-final`.
-4. Merge the stack into `main`, deploy, and point the domain at it if the host has changed.
-5. Submit `sitemap.xml` in Google Search Console.
-6. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
-7. Update the homepage link on GitHub, which still points to a dead Vercel address.
+**Coolify settings.** Change these on the existing application at launch. There is no test deployment; review happens locally.
 
-**To roll back:** redeploy `sveltekit-final`. There is no database, so nothing else needs undoing.
+| Setting         | Value                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Source          | This repository, through the GitHub App                                                  |
+| Branch          | `main`                                                                                   |
+| Build pack      | Railpack. It reads the Bun version from `package.json`                                   |
+| Install command | `bun install --frozen-lockfile`                                                          |
+| Build command   | `bun run build`                                                                          |
+| Start command   | `bun run start`                                                                          |
+| Port            | `3000`                                                                                   |
+| Health check    | `/`, as it is now. The old site answers there too, so a rollback still passes            |
+| `SITE_URL`      | `https://kevinperezut.me`. The site won't start without it, and forms fail if it's wrong |
+
+Start with `bun run start`, not `bun run dev`. The dev server skips the redirects, security headers and compression.
+
+**Steps**
+
+1. Review the site from a local production build (`bun run build`, then `bun run start`), in Safari on a Mac and a phone.
+2. Add the missing answers and portrait, or launch without them. Replace the stand-in images.
+3. Tag the last SvelteKit commit `sveltekit-final`.
+4. Merge the stack into `main` from the bottom up. Turn off automatic deploys of `main` first.
+5. Change the Coolify settings above, redirect `www` to the main address, deploy, then turn automatic deploys back on. If the build or health check fails, Coolify keeps the old site running.
+6. Make sure Cloudflare doesn't cache pages. They depend on the light and dark cookie.
+7. Check every page, every redirect, the 404 page and the email link on `kevinperezut.me`.
+8. Submit `sitemap.xml` in Google Search Console.
+9. Update the homepage link on GitHub, which still points to a dead Vercel address.
+
+**To roll back:** redeploy the previous image from the application's Rollback page in Coolify. If it's no longer listed, deploy `sveltekit-final` with the old npm commands. There is no database, so nothing else needs undoing.
 
 ## Checks to carry over from the mockup
 
@@ -213,14 +243,11 @@ The pages leave out three things from the mockup until the real ones exist: the 
 
 | Needed                                                      | Why                                                                              |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Is Coolify the right host?                                  | The plan assumes so                                                              |
-| Your own character art                                      | Apple's Memoji terms appear to cover personal, non-commercial use only           |
 | A portrait photo                                            | About has a place for one beside Experience                                      |
 | Fresh Admiral screenshots                                   | The current ones show an old name                                                |
 | Final SwiftFlow icon                                        | It looks a lot like Apple's Swift logo                                           |
 | Proper Contest Every Race and Hispanic Heritage Month icons | The current ones are cropped from artwork                                        |
 | Answers to the four questions below                         | Each adds a line to a project's "One hard decision". The text works without them |
-| OK to drop the four old blog posts                          | They would redirect to the home page                                             |
 
 The four questions:
 
@@ -238,5 +265,5 @@ The four questions:
 
 ## Not in this plan
 
-- **A blog.** Decided against for launch.
+- **A blog.** Decided against for launch. The four old posts are dropped, and their addresses lead to the home page.
 - **Shrinking the Git history.** Old images make it about 455 MB. Fixing that means rewriting shared history, so it should be its own decision.

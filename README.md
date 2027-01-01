@@ -25,3 +25,7 @@ bun run test       # build, then bun test
 ```
 
 Use `bun run test` rather than `bun test` alone, because the tests run against the production build.
+
+## Hosting
+
+Coolify builds from GitHub with `bun run build` and serves with `bun run start`. The settings are in `docs/PLAN.md`, under Launch.

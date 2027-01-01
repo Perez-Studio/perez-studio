@@ -32,6 +32,7 @@ export const home = {
   lead: ["Half designer, half engineer.", "All\u00a0the\u00a0way to\u00a0finished."],
   work: "See My Work",
   contact: "Get in Touch",
+  character: "Cartoon Kevin peeking over the edge and waving",
   featured: "Featured projects",
   allProjects: "See All Projects",
   halves: {
